@@ -233,33 +233,40 @@ entry:
   %0 = alloca %struct.1, i32 1
   store %struct.1 null, ptr %0
   %1 = addrspacecast ptr %0 to ptr<%struct.1>
-  %2 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 0
-  %3 = addrspacecast ptr %2 to ptr<float>
-  %4 = extractvalue %struct.1 %p0, 0
-  %5 = extractvalue %struct.1 %p1, 0
-  %6 = extractvalue %struct.1 %p0, 0
-  %7 = fsub float %5, %6
-  %8 = fmul float %7, %p2
-  %9 = fadd float %4, %8
-  %10 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 1
-  %11 = addrspacecast ptr %10 to ptr<float>
-  %12 = extractvalue %struct.1 %p0, 1
-  %13 = extractvalue %struct.1 %p1, 1
-  %14 = extractvalue %struct.1 %p0, 1
-  %15 = fsub float %13, %14
-  %16 = fmul float %15, %p2
-  %17 = fadd float %12, %16
+  %2 = extractvalue %struct.1 %p0, 0
+  %3 = extractvalue %struct.1 %p1, 0
+  %4 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 0
+  %5 = addrspacecast ptr %4 to ptr<float>
+  %6 = extractvalue %struct.1 %p0, 1
+  %7 = extractvalue %struct.1 %p1, 1
+  %8 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 1
+  %9 = addrspacecast ptr %8 to ptr<float>
   br label %bb1
 
 bb1:
   store %struct.1 null, ptr %1
-  store float %9, ptr %3
-  store float %17, ptr %11
-  %18 = load %struct.1, ptr %1
+  %10 = call float @Lerp(float %2, float %3, float %p2)
+  store float %10, ptr %5
+  %11 = call float @Lerp(float %6, float %7, float %p2)
+  store float %11, ptr %9
+  %12 = load %struct.1, ptr %1
   br label %bb2
 
 bb2:
-  ret %struct.1 %18
+  ret %struct.1 %12
+
+}
+
+define float @Lerp(float %p0, float %p1, float %p2) {
+entry:
+  %0 = fsub float 1.0, %p2
+  %1 = fmul float %p0, %0
+  %2 = fmul float %p1, %p2
+  %3 = fadd float %1, %2
+  br label %bb1
+
+bb1:
+  ret float %3
 
 }
 

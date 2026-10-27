@@ -49,44 +49,58 @@ define %struct.2 @CreateFromRotationMatrix(%struct.1 %p0) {
 entry:
   %0 = alloca %struct.2, i32 1
   store %struct.2 null, ptr %0
-  %1 = extractvalue %struct.1 %p0, 0
-  %2 = extractvalue %struct.1 %p0, 5
-  %3 = fadd float %1, %2
-  %4 = extractvalue %struct.1 %p0, 10
-  %5 = fadd float %3, %4
-  %6 = fcmp ule float %5, 0.0
-  %7 = extractvalue %struct.1 %p0, 0
-  %8 = extractvalue %struct.1 %p0, 5
-  %9 = fcmp ult float %7, %8
-  %10 = extractvalue %struct.1 %p0, 0
-  %11 = extractvalue %struct.1 %p0, 10
-  %12 = fcmp oge float %10, %11
-  %13 = extractvalue %struct.1 %p0, 6
-  %14 = extractvalue %struct.1 %p0, 9
-  %15 = fsub float %13, %14
-  %16 = fadd float %5, 1.0
-  %17 = call float @llvm.sqrt.float(float %16)
-  %18 = fdiv float 0.5, %17
-  %19 = fmul float %15, %18
-  %20 = extractvalue %struct.1 %p0, 8
-  %21 = extractvalue %struct.1 %p0, 2
-  %22 = fsub float %20, %21
-  %23 = fmul float %22, %18
-  %24 = extractvalue %struct.1 %p0, 1
-  %25 = extractvalue %struct.1 %p0, 4
-  %26 = fsub float %24, %25
-  %27 = fmul float %26, %18
-  %28 = fmul float %17, 0.5
+  %1 = addrspacecast ptr %0 to ptr<%struct.2>
+  %2 = extractvalue %struct.1 %p0, 0
+  %3 = extractvalue %struct.1 %p0, 5
+  %4 = fadd float %2, %3
+  %5 = extractvalue %struct.1 %p0, 10
+  %6 = fadd float %4, %5
+  %7 = fcmp ule float %6, 0.0
+  %8 = getelementptr inbounds %struct.2, ptr %0, i32 0, i32 3
+  %9 = addrspacecast ptr %8 to ptr<float>
+  %10 = fadd float %6, 1.0
+  %11 = call float @llvm.sqrt.float(float %10)
+  %12 = fmul float %11, 0.5
+  %13 = getelementptr inbounds %struct.2, ptr %0, i32 0, i32 0
+  %14 = addrspacecast ptr %13 to ptr<float>
+  %15 = extractvalue %struct.1 %p0, 6
+  %16 = extractvalue %struct.1 %p0, 9
+  %17 = fsub float %15, %16
+  %18 = fdiv float 0.5, %11
+  %19 = fmul float %17, %18
+  %20 = getelementptr inbounds %struct.2, ptr %0, i32 0, i32 1
+  %21 = addrspacecast ptr %20 to ptr<float>
+  %22 = extractvalue %struct.1 %p0, 8
+  %23 = extractvalue %struct.1 %p0, 2
+  %24 = fsub float %22, %23
+  %25 = fmul float %24, %18
+  %26 = getelementptr inbounds %struct.2, ptr %0, i32 0, i32 2
+  %27 = addrspacecast ptr %26 to ptr<float>
+  %28 = extractvalue %struct.1 %p0, 1
+  %29 = extractvalue %struct.1 %p0, 4
+  %30 = fsub float %28, %29
+  %31 = fmul float %30, %18
+  %32 = extractvalue %struct.1 %p0, 0
+  %33 = extractvalue %struct.1 %p0, 5
+  %34 = fcmp ult float %32, %33
+  %35 = extractvalue %struct.1 %p0, 0
+  %36 = extractvalue %struct.1 %p0, 10
+  %37 = fcmp oge float %35, %36
   br label %bb1
 
 bb1:
-  br i1 %6, label %bb3, label %bb2
+  store %struct.2 null, ptr %1
+  br i1 %7, label %bb3, label %bb2
 
 bb2:
+  store float %12, ptr %9
+  store float %19, ptr %14
+  store float %25, ptr %21
+  store float %31, ptr %27
   br label %bb11
 
 bb3:
-  br i1 %9, label %bb5, label %bb4
+  br i1 %34, label %bb5, label %bb4
 
 bb4:
   br label %bb6
@@ -95,115 +109,134 @@ bb5:
   br label %bb6
 
 bb6:
-  %29 = phi i1 [ %12, %bb4 ], [ false, %bb5 ]
-  %30 = phi %struct.1 [ %p0, %bb4 ], [ %p0, %bb5 ]
-  %31 = phi ptr<%struct.2> addrspace(local) [ %0, %bb4 ], [ %0, %bb5 ]
-  %32 = xor i1 %29, -1
-  %33 = extractvalue %struct.1 %30, 5
-  %34 = extractvalue %struct.1 %30, 10
-  %35 = fcmp ule float %33, %34
-  %36 = extractvalue %struct.1 %30, 0
-  %37 = fadd float %36, 1.0
-  %38 = extractvalue %struct.1 %30, 5
-  %39 = fsub float %37, %38
-  %40 = extractvalue %struct.1 %30, 10
-  %41 = fsub float %39, %40
-  %42 = call float @llvm.sqrt.float(float %41)
-  %43 = fmul float %42, 0.5
-  %44 = extractvalue %struct.1 %30, 4
-  %45 = extractvalue %struct.1 %30, 1
-  %46 = fadd float %44, %45
-  %47 = extractvalue %struct.1 %30, 5
-  %48 = fadd float %47, 1.0
-  %49 = extractvalue %struct.1 %30, 0
-  %50 = fsub float %48, %49
-  %51 = extractvalue %struct.1 %30, 10
-  %52 = fsub float %50, %51
-  %53 = call float @llvm.sqrt.float(float %52)
-  %54 = fdiv float 0.5, %53
-  %55 = fmul float %46, %54
-  %56 = extractvalue %struct.1 %30, 8
-  %57 = extractvalue %struct.1 %30, 2
-  %58 = fadd float %56, %57
-  %59 = extractvalue %struct.1 %30, 10
-  %60 = fadd float %59, 1.0
-  %61 = extractvalue %struct.1 %30, 0
-  %62 = fsub float %60, %61
-  %63 = extractvalue %struct.1 %30, 5
-  %64 = fsub float %62, %63
-  %65 = call float @llvm.sqrt.float(float %64)
-  %66 = fdiv float 0.5, %65
-  %67 = fmul float %58, %66
-  %68 = extractvalue %struct.1 %30, 1
-  %69 = extractvalue %struct.1 %30, 4
-  %70 = fadd float %68, %69
-  %71 = fdiv float 0.5, %42
-  %72 = fmul float %70, %71
-  %73 = fmul float %53, 0.5
-  %74 = extractvalue %struct.1 %30, 9
-  %75 = extractvalue %struct.1 %30, 6
-  %76 = fadd float %74, %75
-  %77 = fmul float %76, %66
-  %78 = extractvalue %struct.1 %30, 2
-  %79 = extractvalue %struct.1 %30, 8
-  %80 = fadd float %78, %79
-  %81 = fmul float %80, %71
-  %82 = extractvalue %struct.1 %30, 9
-  %83 = extractvalue %struct.1 %30, 6
-  %84 = fadd float %82, %83
-  %85 = fmul float %84, %54
-  %86 = fmul float %65, 0.5
-  %87 = extractvalue %struct.1 %30, 6
-  %88 = extractvalue %struct.1 %30, 9
-  %89 = fsub float %87, %88
-  %90 = fmul float %89, %71
-  %91 = extractvalue %struct.1 %30, 8
-  %92 = extractvalue %struct.1 %30, 2
-  %93 = fsub float %91, %92
-  %94 = fmul float %93, %54
-  %95 = extractvalue %struct.1 %30, 1
-  %96 = extractvalue %struct.1 %30, 4
-  %97 = fsub float %95, %96
-  %98 = fmul float %97, %66
-  br i1 %32, label %bb8, label %bb7
+  %38 = phi i1 [ %37, %bb4 ], [ false, %bb5 ]
+  %39 = phi %struct.1 [ %p0, %bb4 ], [ %p0, %bb5 ]
+  %40 = phi ptr<%struct.2> addrspace(local) [ %0, %bb4 ], [ %0, %bb5 ]
+  %41 = xor i1 %38, -1
+  %42 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 0
+  %43 = addrspacecast ptr %42 to ptr<float>
+  %44 = extractvalue %struct.1 %39, 0
+  %45 = fadd float %44, 1.0
+  %46 = extractvalue %struct.1 %39, 5
+  %47 = fsub float %45, %46
+  %48 = extractvalue %struct.1 %39, 10
+  %49 = fsub float %47, %48
+  %50 = call float @llvm.sqrt.float(float %49)
+  %51 = fmul float %50, 0.5
+  %52 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 1
+  %53 = addrspacecast ptr %52 to ptr<float>
+  %54 = extractvalue %struct.1 %39, 1
+  %55 = extractvalue %struct.1 %39, 4
+  %56 = fadd float %54, %55
+  %57 = fdiv float 0.5, %50
+  %58 = fmul float %56, %57
+  %59 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 2
+  %60 = addrspacecast ptr %59 to ptr<float>
+  %61 = extractvalue %struct.1 %39, 2
+  %62 = extractvalue %struct.1 %39, 8
+  %63 = fadd float %61, %62
+  %64 = fmul float %63, %57
+  %65 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 3
+  %66 = addrspacecast ptr %65 to ptr<float>
+  %67 = extractvalue %struct.1 %39, 6
+  %68 = extractvalue %struct.1 %39, 9
+  %69 = fsub float %67, %68
+  %70 = fmul float %69, %57
+  %71 = extractvalue %struct.1 %39, 5
+  %72 = extractvalue %struct.1 %39, 10
+  %73 = fcmp ule float %71, %72
+  %74 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 0
+  %75 = addrspacecast ptr %74 to ptr<float>
+  %76 = extractvalue %struct.1 %39, 4
+  %77 = extractvalue %struct.1 %39, 1
+  %78 = fadd float %76, %77
+  %79 = extractvalue %struct.1 %39, 5
+  %80 = fadd float %79, 1.0
+  %81 = extractvalue %struct.1 %39, 0
+  %82 = fsub float %80, %81
+  %83 = extractvalue %struct.1 %39, 10
+  %84 = fsub float %82, %83
+  %85 = call float @llvm.sqrt.float(float %84)
+  %86 = fdiv float 0.5, %85
+  %87 = fmul float %78, %86
+  %88 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 1
+  %89 = addrspacecast ptr %88 to ptr<float>
+  %90 = fmul float %85, 0.5
+  %91 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 2
+  %92 = addrspacecast ptr %91 to ptr<float>
+  %93 = extractvalue %struct.1 %39, 9
+  %94 = extractvalue %struct.1 %39, 6
+  %95 = fadd float %93, %94
+  %96 = fmul float %95, %86
+  %97 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 3
+  %98 = addrspacecast ptr %97 to ptr<float>
+  %99 = extractvalue %struct.1 %39, 8
+  %100 = extractvalue %struct.1 %39, 2
+  %101 = fsub float %99, %100
+  %102 = fmul float %101, %86
+  %103 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 0
+  %104 = addrspacecast ptr %103 to ptr<float>
+  %105 = extractvalue %struct.1 %39, 8
+  %106 = extractvalue %struct.1 %39, 2
+  %107 = fadd float %105, %106
+  %108 = extractvalue %struct.1 %39, 10
+  %109 = fadd float %108, 1.0
+  %110 = extractvalue %struct.1 %39, 0
+  %111 = fsub float %109, %110
+  %112 = extractvalue %struct.1 %39, 5
+  %113 = fsub float %111, %112
+  %114 = call float @llvm.sqrt.float(float %113)
+  %115 = fdiv float 0.5, %114
+  %116 = fmul float %107, %115
+  %117 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 1
+  %118 = addrspacecast ptr %117 to ptr<float>
+  %119 = extractvalue %struct.1 %39, 9
+  %120 = extractvalue %struct.1 %39, 6
+  %121 = fadd float %119, %120
+  %122 = fmul float %121, %115
+  %123 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 2
+  %124 = addrspacecast ptr %123 to ptr<float>
+  %125 = fmul float %114, 0.5
+  %126 = getelementptr inbounds %struct.2, ptr %40, i32 0, i32 3
+  %127 = addrspacecast ptr %126 to ptr<float>
+  %128 = extractvalue %struct.1 %39, 1
+  %129 = extractvalue %struct.1 %39, 4
+  %130 = fsub float %128, %129
+  %131 = fmul float %130, %115
+  br i1 %41, label %bb8, label %bb7
 
 bb7:
+  store float %51, ptr %43
+  store float %58, ptr %53
+  store float %64, ptr %60
+  store float %70, ptr %66
   br label %bb11
 
 bb8:
-  br i1 %35, label %bb10, label %bb9
+  br i1 %73, label %bb10, label %bb9
 
 bb9:
+  store float %87, ptr %75
+  store float %90, ptr %89
+  store float %96, ptr %92
+  store float %102, ptr %98
   br label %bb11
 
 bb10:
+  store float %116, ptr %104
+  store float %122, ptr %118
+  store float %125, ptr %124
+  store float %131, ptr %127
   br label %bb11
 
 bb11:
-  %99 = phi ptr<%struct.2> addrspace(local) [ %0, %bb2 ], [ %31, %bb7 ], [ %31, %bb9 ], [ %31, %bb10 ]
-  %100 = phi float [ %19, %bb2 ], [ %43, %bb7 ], [ %55, %bb9 ], [ %67, %bb10 ]
-  %101 = phi float [ %23, %bb2 ], [ %72, %bb7 ], [ %73, %bb9 ], [ %77, %bb10 ]
-  %102 = phi float [ %27, %bb2 ], [ %81, %bb7 ], [ %85, %bb9 ], [ %86, %bb10 ]
-  %103 = phi float [ %28, %bb2 ], [ %90, %bb7 ], [ %94, %bb9 ], [ %98, %bb10 ]
-  %104 = addrspacecast ptr %99 to ptr<%struct.2>
-  store %struct.2 null, ptr %104
-  %105 = getelementptr inbounds %struct.2, ptr %99, i32 0, i32 0
-  %106 = addrspacecast ptr %105 to ptr<float>
-  store float %100, ptr %106
-  %107 = getelementptr inbounds %struct.2, ptr %99, i32 0, i32 1
-  %108 = addrspacecast ptr %107 to ptr<float>
-  store float %101, ptr %108
-  %109 = getelementptr inbounds %struct.2, ptr %99, i32 0, i32 2
-  %110 = addrspacecast ptr %109 to ptr<float>
-  store float %102, ptr %110
-  %111 = getelementptr inbounds %struct.2, ptr %99, i32 0, i32 3
-  %112 = addrspacecast ptr %111 to ptr<float>
-  store float %103, ptr %112
-  %113 = load %struct.2, ptr %104
+  %132 = phi ptr<%struct.2> addrspace(local) [ %0, %bb2 ], [ %40, %bb7 ], [ %40, %bb9 ], [ %40, %bb10 ]
+  %133 = addrspacecast ptr %132 to ptr<%struct.2>
+  %134 = load %struct.2, ptr %133
   br label %bb12
 
 bb12:
-  ret %struct.2 %113
+  ret %struct.2 %134
 
 }
 
