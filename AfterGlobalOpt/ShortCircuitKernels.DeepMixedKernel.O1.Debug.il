@@ -15,62 +15,60 @@ entry:
   %6 = and i1 %4, %5
   %7 = or i1 %2, %6
   %8 = icmp sle i32 %p2, 0
-  %9 = icmp sgt i32 %p3, 0
-  %10 = or i1 %8, %9
-  %11 = icmp sgt i32 %p4, 0
-  %12 = or i1 %10, %11
-  %13 = and i1 %0, %12
-  %14 = icmp sgt i32 %p5, 0
-  %15 = or i1 %13, %14
-  %16 = icmp sgt i32 %p6, 0
-  %17 = and i1 %15, %16
-  %18 = select i1 %17, i32 1, i32 0
-  %19 = select i1 %7, i32 1, i32 %18
-  %20 = icmp eq i32 %19, 0
-  %21 = extractvalue %struct.0 %p1, 1
-  %22 = icmp sge i64 %21, -2147483648
-  %23 = icmp sle i64 %21, 2147483647
-  %24 = and i1 %22, %23
-  %25 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  %26 = icmp sge i32 %p0, 0
-  %27 = trunc i64 %21 to i32
-  %28 = icmp slt i32 %p0, %27
-  %29 = and i1 %26, %28
-  %30 = icmp eq i32 %p0, 0
-  %31 = icmp eq i32 %27, 0
-  %32 = and i1 %30, %31
-  %33 = or i1 %29, %32
-  %34 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  %35 = extractvalue %struct.0 %p1, 0
-  %36 = getelementptr i32, ptr %35, i32 %p0
-  %37 = extractvalue %struct.0 %p1, 1
-  %38 = icmp sge i64 %37, -2147483648
-  %39 = icmp sle i64 %37, 2147483647
-  %40 = and i1 %38, %39
-  %41 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  %42 = icmp sge i32 %p0, 0
-  %43 = trunc i64 %37 to i32
-  %44 = icmp slt i32 %p0, %43
-  %45 = and i1 %42, %44
-  %46 = icmp eq i32 %p0, 0
-  %47 = icmp eq i32 %43, 0
-  %48 = and i1 %46, %47
-  %49 = or i1 %45, %48
-  %50 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  %51 = extractvalue %struct.0 %p1, 0
-  %52 = getelementptr i32, ptr %51, i32 %p0
-  br i1 %20, label %bb2, label %bb1
+  %9 = or i1 %8, %1
+  %10 = or i1 %9, %5
+  %11 = and i1 %0, %10
+  %12 = icmp sgt i32 %p5, 0
+  %13 = or i1 %11, %12
+  %14 = icmp sgt i32 %p6, 0
+  %15 = and i1 %13, %14
+  %16 = select i1 %15, i32 1, i32 0
+  %17 = select i1 %7, i32 1, i32 %16
+  %18 = icmp eq i32 %17, 0
+  %19 = extractvalue %struct.0 %p1, 1
+  %20 = icmp sge i64 %19, -2147483648
+  %21 = icmp sle i64 %19, 2147483647
+  %22 = and i1 %20, %21
+  %23 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  %24 = icmp sge i32 %p0, 0
+  %25 = trunc i64 %19 to i32
+  %26 = icmp slt i32 %p0, %25
+  %27 = and i1 %24, %26
+  %28 = icmp eq i32 %p0, 0
+  %29 = icmp eq i32 %25, 0
+  %30 = and i1 %28, %29
+  %31 = or i1 %27, %30
+  %32 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  %33 = extractvalue %struct.0 %p1, 0
+  %34 = getelementptr i32, ptr %33, i32 %p0
+  %35 = extractvalue %struct.0 %p1, 1
+  %36 = icmp sge i64 %35, -2147483648
+  %37 = icmp sle i64 %35, 2147483647
+  %38 = and i1 %36, %37
+  %39 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  %40 = icmp sge i32 %p0, 0
+  %41 = trunc i64 %35 to i32
+  %42 = icmp slt i32 %p0, %41
+  %43 = and i1 %40, %42
+  %44 = icmp eq i32 %p0, 0
+  %45 = icmp eq i32 %41, 0
+  %46 = and i1 %44, %45
+  %47 = or i1 %43, %46
+  %48 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  %49 = extractvalue %struct.0 %p1, 0
+  %50 = getelementptr i32, ptr %49, i32 %p0
+  br i1 %18, label %bb2, label %bb1
 
 bb1:
-  call void @ilgpu.debug.assert(i1 %24, ptr %25)
-  call void @ilgpu.debug.assert(i1 %33, ptr %34)
-  store i32 1, ptr %36
+  call void @ilgpu.debug.assert(i1 %22, ptr %23)
+  call void @ilgpu.debug.assert(i1 %31, ptr %32)
+  store i32 1, ptr %34
   br label %bb3
 
 bb2:
-  call void @ilgpu.debug.assert(i1 %40, ptr %41)
-  call void @ilgpu.debug.assert(i1 %49, ptr %50)
-  store i32 0, ptr %52
+  call void @ilgpu.debug.assert(i1 %38, ptr %39)
+  call void @ilgpu.debug.assert(i1 %47, ptr %48)
+  store i32 0, ptr %50
   br label %bb3
 
 bb3:
