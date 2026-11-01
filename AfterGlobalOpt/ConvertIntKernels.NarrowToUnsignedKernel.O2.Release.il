@@ -14,7 +14,7 @@ entry:
   %5 = zext i16 %p3 to i32
   %6 = sdiv i32 %5, 3
   %7 = add i32 %4, %6
-  %8 = add i32 %7, 200
+  %8 = add i32 %7, 40100
   store i32 %8, ptr %1
   ret void
 

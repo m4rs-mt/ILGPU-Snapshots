@@ -30,7 +30,7 @@ bb4:
   %9 = zext i16 %6 to i32
   %10 = sdiv i32 %9, 3
   %11 = add i32 %3, %10
-  %12 = add i32 %11, 200
+  %12 = add i32 %11, 40100
   store i32 %12, ptr %8
   ret void
 

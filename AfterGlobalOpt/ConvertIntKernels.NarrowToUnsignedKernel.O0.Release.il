@@ -26,7 +26,7 @@ bb3:
   %7 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %0, i32 %p0)
   %8 = getelementptr i32, ptr %6, i32 %7
   %9 = add i32 %5, %4
-  %10 = add i32 %9, 200
+  %10 = add i32 %9, 40100
   store i32 %10, ptr %8
   ret void
 
