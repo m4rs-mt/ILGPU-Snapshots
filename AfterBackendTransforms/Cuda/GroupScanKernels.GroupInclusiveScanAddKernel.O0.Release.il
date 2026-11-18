@@ -9,7 +9,7 @@
 
 define void @GroupInclusiveScanAddKernel(i32 %p0, %struct.1 %p1) {
 entry:
-  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 32)
+  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 65)
   %1 = call i32 @ilgpu.subgroup.lane()
   %2 = getelementptr i32, ptr %0, i32 %1
   store i32 0, ptr %2
@@ -36,7 +36,6 @@ entry:
   call void @ilgpu.barrier.group()
   %21 = getelementptr i32, ptr %0, i32 %1
   %22 = load i32, ptr %21
-  call void @ilgpu.barrier.group()
   %23 = call i32 @ilgpu.shuffle.up(i32 %22, i32 1)
   %24 = call i32 @ilgpu.subgroup.lane()
   %25 = icmp sge i32 %24, 1
@@ -59,18 +58,27 @@ entry:
   %42 = add i32 %39, %40
   %43 = select i1 %41, i32 %42, i32 %39
   %44 = call i32 @ilgpu.shuffle.up(i32 %43, i32 1)
-  %45 = call i32 @ilgpu.subgroup.lane()
-  %46 = icmp eq i32 %45, 0
-  %47 = select i1 %46, i32 0, i32 %44
-  %48 = call i32 @ilgpu.shuffle.idx(i32 %47, i32 %19)
-  %49 = extractvalue %struct.1 %p1, 0 [Span: 2]
-  %50 = extractvalue %struct.0 %49, 0
-  %51 = getelementptr i32, ptr %50, i32 %p0
-  %52 = icmp sge i32 %3, 16
-  %53 = add i32 %17, %18
-  %54 = select i1 %52, i32 %53, i32 %17
-  %55 = add i32 %48, %54
-  store i32 %55, ptr %51
+  %45 = icmp eq i32 %19, 0
+  %46 = add i32 %1, 32
+  %47 = select i1 %45, i32 %46, i32 64
+  %48 = getelementptr i32, ptr %0, i32 %47
+  %49 = call i32 @ilgpu.subgroup.lane()
+  %50 = icmp eq i32 %49, 0
+  %51 = select i1 %50, i32 0, i32 %44
+  store i32 %51, ptr %48
+  call void @ilgpu.barrier.group()
+  %52 = add i32 %19, 32
+  %53 = getelementptr i32, ptr %0, i32 %52
+  %54 = load i32, ptr %53
+  call void @ilgpu.barrier.group()
+  %55 = extractvalue %struct.1 %p1, 0 [Span: 2]
+  %56 = extractvalue %struct.0 %55, 0
+  %57 = getelementptr i32, ptr %56, i32 %p0
+  %58 = icmp sge i32 %3, 16
+  %59 = add i32 %17, %18
+  %60 = select i1 %58, i32 %59, i32 %17
+  %61 = add i32 %54, %60
+  store i32 %61, ptr %57
   ret void
 
 }

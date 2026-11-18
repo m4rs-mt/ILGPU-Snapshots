@@ -8,7 +8,7 @@
 
 define void @GroupInclusiveScanAddKernel(i32 %p0, %struct.0 %p1) {
 entry:
-  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 8)
+  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 17)
   %1 = call i32 @ilgpu.subgroup.lane()
   %2 = getelementptr i32, ptr %0, i32 %1
   store i32 0, ptr %2
@@ -21,29 +21,37 @@ entry:
   call void @ilgpu.barrier.group()
   %7 = getelementptr i32, ptr %0, i32 %1
   %8 = load i32, ptr %7
-  call void @ilgpu.barrier.group()
   %9 = call i32 @ilgpu.warp.scan.Exclusive.Add(i32 %8)
-  %10 = call i32 @ilgpu.shuffle.idx(i32 %9, i32 %5)
-  %11 = extractvalue %struct.0 %p1, 1
-  %12 = icmp sge i64 %11, -2147483648
-  %13 = icmp sle i64 %11, 2147483647
-  %14 = and i1 %12, %13
-  %15 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  call void @ilgpu.debug.assert(i1 %14, ptr %15)
-  %16 = icmp sge i32 %p0, 0
-  %17 = trunc i64 %11 to i32
-  %18 = icmp slt i32 %p0, %17
-  %19 = and i1 %16, %18
-  %20 = icmp eq i32 %p0, 0
-  %21 = icmp eq i32 %17, 0
-  %22 = and i1 %20, %21
-  %23 = or i1 %19, %22
-  %24 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  call void @ilgpu.debug.assert(i1 %23, ptr %24)
-  %25 = extractvalue %struct.0 %p1, 0
-  %26 = getelementptr i32, ptr %25, i32 %p0
-  %27 = add i32 %10, %3
-  store i32 %27, ptr %26
+  %10 = icmp eq i32 %5, 0
+  %11 = add i32 %1, 8
+  %12 = select i1 %10, i32 %11, i32 16
+  %13 = getelementptr i32, ptr %0, i32 %12
+  store i32 %9, ptr %13
+  call void @ilgpu.barrier.group()
+  %14 = add i32 %5, 8
+  %15 = getelementptr i32, ptr %0, i32 %14
+  %16 = load i32, ptr %15
+  call void @ilgpu.barrier.group()
+  %17 = extractvalue %struct.0 %p1, 1
+  %18 = icmp sge i64 %17, -2147483648
+  %19 = icmp sle i64 %17, 2147483647
+  %20 = and i1 %18, %19
+  %21 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  call void @ilgpu.debug.assert(i1 %20, ptr %21)
+  %22 = icmp sge i32 %p0, 0
+  %23 = trunc i64 %17 to i32
+  %24 = icmp slt i32 %p0, %23
+  %25 = and i1 %22, %24
+  %26 = icmp eq i32 %p0, 0
+  %27 = icmp eq i32 %23, 0
+  %28 = and i1 %26, %27
+  %29 = or i1 %25, %28
+  %30 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  call void @ilgpu.debug.assert(i1 %29, ptr %30)
+  %31 = extractvalue %struct.0 %p1, 0
+  %32 = getelementptr i32, ptr %31, i32 %p0
+  %33 = add i32 %16, %3
+  store i32 %33, ptr %32
   ret void
 
 }
