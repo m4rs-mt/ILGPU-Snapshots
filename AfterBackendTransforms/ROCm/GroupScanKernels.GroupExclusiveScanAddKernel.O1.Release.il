@@ -73,7 +73,6 @@ entry:
   %56 = add i32 %23, 32
   %57 = getelementptr i32, ptr %0, i32 %56
   %58 = load i32, ptr %57
-  call void @ilgpu.barrier.group()
   %59 = extractvalue %struct.0 %p1, 0
   %60 = getelementptr i32, ptr %59, i32 %p0
   %61 = call i32 @ilgpu.subgroup.lane()

@@ -37,7 +37,6 @@ entry:
   call void @ilgpu.barrier.group()
   %20 = getelementptr i32, ptr %0, i32 32
   %21 = load i32, ptr %20
-  call void @ilgpu.barrier.group()
   %22 = extractvalue %struct.1 %p1, 0 [Span: 2]
   %23 = extractvalue %struct.0 %22, 0
   %24 = getelementptr i32, ptr %23, i32 %p0

@@ -48,7 +48,6 @@ entry:
   call void @ilgpu.barrier.group()
   %30 = getelementptr i32, ptr %0, i32 64
   %31 = load i32, ptr %30
-  call void @ilgpu.barrier.group()
   %32 = getelementptr i32, ptr %p1, i32 %p0
   store i32 %31, ptr %32
   ret void

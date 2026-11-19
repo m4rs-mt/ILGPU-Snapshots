@@ -28,7 +28,6 @@ entry:
   call void @ilgpu.barrier.group()
   %12 = getelementptr i32, ptr %0, i32 8
   %13 = load i32, ptr %12
-  call void @ilgpu.barrier.group()
   %14 = extractvalue %struct.0 %p1, 1
   %15 = icmp sge i64 %14, -2147483648
   %16 = icmp sle i64 %14, 2147483647
