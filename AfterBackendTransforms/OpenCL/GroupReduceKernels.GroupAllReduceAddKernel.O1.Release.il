@@ -42,29 +42,15 @@ entry:
   %25 = add i32 %24, %22
   %26 = call i32 @ilgpu.warp.reduce.AllReduce.Add(i32 %25)
   %27 = icmp eq i32 %10, 0
-  %28 = add i32 %1, 64
-  %29 = select i1 %27, i32 %28, i32 128
-  %30 = getelementptr i32, ptr %0, i32 %29
-  store i32 %26, ptr %30
-  %31 = add i32 %1, 80
-  %32 = select i1 %27, i32 %31, i32 128
-  %33 = getelementptr i32, ptr %0, i32 %32
-  store i32 %26, ptr %33
-  %34 = add i32 %1, 96
-  %35 = select i1 %27, i32 %34, i32 128
-  %36 = getelementptr i32, ptr %0, i32 %35
-  store i32 %26, ptr %36
-  %37 = add i32 %1, 112
-  %38 = select i1 %27, i32 %37, i32 128
-  %39 = getelementptr i32, ptr %0, i32 %38
-  store i32 %26, ptr %39
+  %28 = select i1 %27, i32 64, i32 128
+  %29 = getelementptr i32, ptr %0, i32 %28
+  store i32 %26, ptr %29
   call void @ilgpu.barrier.group()
-  %40 = add i32 %10, 64
-  %41 = getelementptr i32, ptr %0, i32 %40
-  %42 = load i32, ptr %41
+  %30 = getelementptr i32, ptr %0, i32 64
+  %31 = load i32, ptr %30
   call void @ilgpu.barrier.group()
-  %43 = getelementptr i32, ptr %p1, i32 %p0
-  store i32 %42, ptr %43
+  %32 = getelementptr i32, ptr %p1, i32 %p0
+  store i32 %31, ptr %32
   ret void
 
 }

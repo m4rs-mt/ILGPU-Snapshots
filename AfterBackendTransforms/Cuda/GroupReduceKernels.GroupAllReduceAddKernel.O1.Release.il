@@ -29,19 +29,17 @@ entry:
   %14 = add i32 %12, %13
   %15 = call i32 @ilgpu.shuffle.bfly(i32 %14, i32 1)
   %16 = icmp eq i32 %3, 0
-  %17 = add i32 %1, 32
-  %18 = select i1 %16, i32 %17, i32 64
-  %19 = getelementptr i32, ptr %0, i32 %18
-  %20 = add i32 %14, %15
-  store i32 %20, ptr %19
+  %17 = select i1 %16, i32 32, i32 64
+  %18 = getelementptr i32, ptr %0, i32 %17
+  %19 = add i32 %14, %15
+  store i32 %19, ptr %18
   call void @ilgpu.barrier.group()
-  %21 = add i32 %3, 32
-  %22 = getelementptr i32, ptr %0, i32 %21
-  %23 = load i32, ptr %22
+  %20 = getelementptr i32, ptr %0, i32 32
+  %21 = load i32, ptr %20
   call void @ilgpu.barrier.group()
-  %24 = extractvalue %struct.0 %p1, 0
-  %25 = getelementptr i32, ptr %24, i32 %p0
-  store i32 %23, ptr %25
+  %22 = extractvalue %struct.0 %p1, 0
+  %23 = getelementptr i32, ptr %22, i32 %p0
+  store i32 %21, ptr %23
   ret void
 
 }
