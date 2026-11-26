@@ -34,70 +34,71 @@ entry:
   %20 = add i32 %17, %18
   %21 = select i1 %19, i32 %20, i32 %17
   %22 = call i32 @ilgpu.shuffle.up(i32 %21, i32 1)
-  %23 = call i32 @ilgpu.subgroup.index()
-  %24 = getelementptr i32, ptr %0, i32 %23
-  store i32 32, ptr %24
+  %23 = call i32 @ilgpu.warp.reduce.AllReduce.Add(i32 1)
+  %24 = call i32 @ilgpu.subgroup.index()
+  %25 = getelementptr i32, ptr %0, i32 %24
+  store i32 %23, ptr %25
   call void @ilgpu.barrier.group()
-  %25 = getelementptr i32, ptr %0, i32 %1
-  %26 = load i32, ptr %25
-  %27 = call i32 @ilgpu.shuffle.up(i32 %26, i32 1)
-  %28 = call i32 @ilgpu.subgroup.lane()
-  %29 = icmp sge i32 %28, 1
-  %30 = add i32 %26, %27
-  %31 = select i1 %29, i32 %30, i32 %26
-  %32 = call i32 @ilgpu.shuffle.up(i32 %31, i32 2)
-  %33 = icmp sge i32 %28, 2
-  %34 = add i32 %31, %32
-  %35 = select i1 %33, i32 %34, i32 %31
-  %36 = call i32 @ilgpu.shuffle.up(i32 %35, i32 4)
-  %37 = icmp sge i32 %28, 4
-  %38 = add i32 %35, %36
-  %39 = select i1 %37, i32 %38, i32 %35
-  %40 = call i32 @ilgpu.shuffle.up(i32 %39, i32 8)
-  %41 = icmp sge i32 %28, 8
-  %42 = add i32 %39, %40
-  %43 = select i1 %41, i32 %42, i32 %39
-  %44 = call i32 @ilgpu.shuffle.up(i32 %43, i32 16)
-  %45 = icmp sge i32 %28, 16
-  %46 = add i32 %43, %44
-  %47 = select i1 %45, i32 %46, i32 %43
-  %48 = call i32 @ilgpu.shuffle.up(i32 %47, i32 1)
-  %49 = icmp eq i32 %23, 0
-  %50 = add i32 %1, 32
-  %51 = select i1 %49, i32 %50, i32 64
-  %52 = getelementptr i32, ptr %0, i32 %51
-  %53 = call i32 @ilgpu.subgroup.lane()
-  %54 = icmp eq i32 %53, 0
-  %55 = select i1 %54, i32 0, i32 %48
-  store i32 %55, ptr %52
+  %26 = getelementptr i32, ptr %0, i32 %1
+  %27 = load i32, ptr %26
+  %28 = call i32 @ilgpu.shuffle.up(i32 %27, i32 1)
+  %29 = call i32 @ilgpu.subgroup.lane()
+  %30 = icmp sge i32 %29, 1
+  %31 = add i32 %27, %28
+  %32 = select i1 %30, i32 %31, i32 %27
+  %33 = call i32 @ilgpu.shuffle.up(i32 %32, i32 2)
+  %34 = icmp sge i32 %29, 2
+  %35 = add i32 %32, %33
+  %36 = select i1 %34, i32 %35, i32 %32
+  %37 = call i32 @ilgpu.shuffle.up(i32 %36, i32 4)
+  %38 = icmp sge i32 %29, 4
+  %39 = add i32 %36, %37
+  %40 = select i1 %38, i32 %39, i32 %36
+  %41 = call i32 @ilgpu.shuffle.up(i32 %40, i32 8)
+  %42 = icmp sge i32 %29, 8
+  %43 = add i32 %40, %41
+  %44 = select i1 %42, i32 %43, i32 %40
+  %45 = call i32 @ilgpu.shuffle.up(i32 %44, i32 16)
+  %46 = icmp sge i32 %29, 16
+  %47 = add i32 %44, %45
+  %48 = select i1 %46, i32 %47, i32 %44
+  %49 = call i32 @ilgpu.shuffle.up(i32 %48, i32 1)
+  %50 = icmp eq i32 %24, 0
+  %51 = add i32 %1, 32
+  %52 = select i1 %50, i32 %51, i32 64
+  %53 = getelementptr i32, ptr %0, i32 %52
+  %54 = call i32 @ilgpu.subgroup.lane()
+  %55 = icmp eq i32 %54, 0
+  %56 = select i1 %55, i32 0, i32 %49
+  store i32 %56, ptr %53
   call void @ilgpu.barrier.group()
-  %56 = add i32 %23, 32
-  %57 = getelementptr i32, ptr %0, i32 %56
-  %58 = load i32, ptr %57
-  %59 = extractvalue %struct.1 %p1, 2
-  %60 = icmp sge i64 %59, -2147483648
-  %61 = icmp sle i64 %59, 2147483647
-  %62 = and i1 %60, %61
-  %63 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  call void @ilgpu.debug.assert(i1 %62, ptr %63)
-  %64 = icmp sge i32 %p0, 0
-  %65 = trunc i64 %59 to i32
-  %66 = icmp slt i32 %p0, %65
-  %67 = and i1 %64, %66
-  %68 = icmp eq i32 %p0, 0
-  %69 = icmp eq i32 %65, 0
-  %70 = and i1 %68, %69
-  %71 = or i1 %67, %70
-  %72 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  call void @ilgpu.debug.assert(i1 %71, ptr %72)
-  %73 = extractvalue %struct.1 %p1, 0 [Span: 2]
-  %74 = extractvalue %struct.0 %73, 0
-  %75 = getelementptr i32, ptr %74, i32 %p0
-  %76 = call i32 @ilgpu.subgroup.lane()
-  %77 = icmp eq i32 %76, 0
-  %78 = select i1 %77, i32 0, i32 %22
-  %79 = add i32 %58, %78
-  store i32 %79, ptr %75
+  %57 = add i32 %24, 32
+  %58 = getelementptr i32, ptr %0, i32 %57
+  %59 = load i32, ptr %58
+  %60 = extractvalue %struct.1 %p1, 2
+  %61 = icmp sge i64 %60, -2147483648
+  %62 = icmp sle i64 %60, 2147483647
+  %63 = and i1 %61, %62
+  %64 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  call void @ilgpu.debug.assert(i1 %63, ptr %64)
+  %65 = icmp sge i32 %p0, 0
+  %66 = trunc i64 %60 to i32
+  %67 = icmp slt i32 %p0, %66
+  %68 = and i1 %65, %67
+  %69 = icmp eq i32 %p0, 0
+  %70 = icmp eq i32 %66, 0
+  %71 = and i1 %69, %70
+  %72 = or i1 %68, %71
+  %73 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  call void @ilgpu.debug.assert(i1 %72, ptr %73)
+  %74 = extractvalue %struct.1 %p1, 0 [Span: 2]
+  %75 = extractvalue %struct.0 %74, 0
+  %76 = getelementptr i32, ptr %75, i32 %p0
+  %77 = call i32 @ilgpu.subgroup.lane()
+  %78 = icmp eq i32 %77, 0
+  %79 = select i1 %78, i32 0, i32 %22
+  %80 = add i32 %59, %79
+  store i32 %80, ptr %76
   ret void
 
 }

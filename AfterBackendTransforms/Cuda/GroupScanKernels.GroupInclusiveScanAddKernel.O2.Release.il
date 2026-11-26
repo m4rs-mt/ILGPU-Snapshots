@@ -29,53 +29,54 @@ entry:
   %16 = add i32 %13, %14
   %17 = select i1 %15, i32 %16, i32 %13
   %18 = call i32 @ilgpu.shuffle.up(i32 %17, i32 16)
-  %19 = call i32 @ilgpu.subgroup.index()
-  %20 = getelementptr i32, ptr %0, i32 %19
-  store i32 32, ptr %20
+  %19 = call i32 @ilgpu.warp.reduce.AllReduce.Add(i32 1)
+  %20 = call i32 @ilgpu.subgroup.index()
+  %21 = getelementptr i32, ptr %0, i32 %20
+  store i32 %19, ptr %21
   call void @ilgpu.barrier.group()
-  %21 = getelementptr i32, ptr %0, i32 %1
-  %22 = load i32, ptr %21
-  %23 = call i32 @ilgpu.shuffle.up(i32 %22, i32 1)
-  %24 = call i32 @ilgpu.subgroup.lane()
-  %25 = icmp sge i32 %24, 1
-  %26 = add i32 %22, %23
-  %27 = select i1 %25, i32 %26, i32 %22
-  %28 = call i32 @ilgpu.shuffle.up(i32 %27, i32 2)
-  %29 = icmp sge i32 %24, 2
-  %30 = add i32 %27, %28
-  %31 = select i1 %29, i32 %30, i32 %27
-  %32 = call i32 @ilgpu.shuffle.up(i32 %31, i32 4)
-  %33 = icmp sge i32 %24, 4
-  %34 = add i32 %31, %32
-  %35 = select i1 %33, i32 %34, i32 %31
-  %36 = call i32 @ilgpu.shuffle.up(i32 %35, i32 8)
-  %37 = icmp sge i32 %24, 8
-  %38 = add i32 %35, %36
-  %39 = select i1 %37, i32 %38, i32 %35
-  %40 = call i32 @ilgpu.shuffle.up(i32 %39, i32 16)
-  %41 = icmp sge i32 %24, 16
-  %42 = add i32 %39, %40
-  %43 = select i1 %41, i32 %42, i32 %39
-  %44 = call i32 @ilgpu.shuffle.up(i32 %43, i32 1)
-  %45 = icmp eq i32 %19, 0
-  %46 = add i32 %1, 32
-  %47 = select i1 %45, i32 %46, i32 64
-  %48 = getelementptr i32, ptr %0, i32 %47
-  %49 = call i32 @ilgpu.subgroup.lane()
-  %50 = icmp eq i32 %49, 0
-  %51 = select i1 %50, i32 0, i32 %44
-  store i32 %51, ptr %48
+  %22 = getelementptr i32, ptr %0, i32 %1
+  %23 = load i32, ptr %22
+  %24 = call i32 @ilgpu.shuffle.up(i32 %23, i32 1)
+  %25 = call i32 @ilgpu.subgroup.lane()
+  %26 = icmp sge i32 %25, 1
+  %27 = add i32 %23, %24
+  %28 = select i1 %26, i32 %27, i32 %23
+  %29 = call i32 @ilgpu.shuffle.up(i32 %28, i32 2)
+  %30 = icmp sge i32 %25, 2
+  %31 = add i32 %28, %29
+  %32 = select i1 %30, i32 %31, i32 %28
+  %33 = call i32 @ilgpu.shuffle.up(i32 %32, i32 4)
+  %34 = icmp sge i32 %25, 4
+  %35 = add i32 %32, %33
+  %36 = select i1 %34, i32 %35, i32 %32
+  %37 = call i32 @ilgpu.shuffle.up(i32 %36, i32 8)
+  %38 = icmp sge i32 %25, 8
+  %39 = add i32 %36, %37
+  %40 = select i1 %38, i32 %39, i32 %36
+  %41 = call i32 @ilgpu.shuffle.up(i32 %40, i32 16)
+  %42 = icmp sge i32 %25, 16
+  %43 = add i32 %40, %41
+  %44 = select i1 %42, i32 %43, i32 %40
+  %45 = call i32 @ilgpu.shuffle.up(i32 %44, i32 1)
+  %46 = icmp eq i32 %20, 0
+  %47 = add i32 %1, 32
+  %48 = select i1 %46, i32 %47, i32 64
+  %49 = getelementptr i32, ptr %0, i32 %48
+  %50 = call i32 @ilgpu.subgroup.lane()
+  %51 = icmp eq i32 %50, 0
+  %52 = select i1 %51, i32 0, i32 %45
+  store i32 %52, ptr %49
   call void @ilgpu.barrier.group()
-  %52 = add i32 %19, 32
-  %53 = getelementptr i32, ptr %0, i32 %52
-  %54 = load i32, ptr %53
-  %55 = extractvalue %struct.0 %p1, 0
-  %56 = getelementptr i32, ptr %55, i32 %p0
-  %57 = icmp sge i32 %3, 16
-  %58 = add i32 %17, %18
-  %59 = select i1 %57, i32 %58, i32 %17
-  %60 = add i32 %54, %59
-  store i32 %60, ptr %56
+  %53 = add i32 %20, 32
+  %54 = getelementptr i32, ptr %0, i32 %53
+  %55 = load i32, ptr %54
+  %56 = extractvalue %struct.0 %p1, 0
+  %57 = getelementptr i32, ptr %56, i32 %p0
+  %58 = icmp sge i32 %3, 16
+  %59 = add i32 %17, %18
+  %60 = select i1 %58, i32 %59, i32 %17
+  %61 = add i32 %55, %60
+  store i32 %61, ptr %57
   ret void
 
 }
