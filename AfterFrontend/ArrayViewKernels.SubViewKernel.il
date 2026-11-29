@@ -106,41 +106,44 @@ bb1:
   %20 = icmp sle i32 %15, %19
   %21 = and i1 %18, %20
   call void @ilgpu.debug.assert(i1 %21, ptr %8)
-  %22 = call i32 @get_X(ptr<i32> %6)
+  %22 = call i32 @get_X(ptr<i32> %9)
   %23 = call i32 @get_X(ptr<i32> %9)
   %24 = call i64 @get_Extent(ptr<%struct.0> %p0)
   store i64 %24, ptr %2
   %25 = call i64 @get_X(ptr<i64> %7)
   %26 = call i32 @get_X(ptr<i32> %6)
-  %27 = call i32 @get_X(ptr<i32> %9)
-  %28 = add i32 %22, %23
-  %29 = trunc i64 %25 to i32
-  %30 = icmp sle i32 %28, %29
-  %31 = icmp eq i32 %26, 0
-  %32 = icmp eq i32 %27, 0
-  %33 = and i1 %31, %32
-  %34 = or i1 %30, %33
-  call void @ilgpu.debug.assert(i1 %34, ptr %10)
-  %35 = load i32, ptr %6
-  %36 = call i32 @ComputeLinearIndex(ptr<%struct.0> %p0, i32 %35)
-  %37 = call i8 @get_Stride(ptr<%struct.0> %p0)
-  store i8 %37, ptr %3
-  %38 = load i32, ptr %9
-  %39 = call i32 @ComputeBufferLength(ptr<i8> %11, i32 %38)
-  %40 = call %view.i32 @get_BaseView(ptr<%struct.0> %p0)
-  store %view.i32 %40, ptr %4
-  %41 = load %view.i32, ptr %12
-  %42 = load i32, ptr %9
-  %43 = call i64 @op_Implicit(i32 %42)
-  %44 = call i8 @get_Stride(ptr<%struct.0> %p0)
+  %27 = call i32 @get_X(ptr<i32> %6)
+  %28 = call i32 @get_X(ptr<i32> %9)
+  %29 = icmp sge i32 %22, 0
+  %30 = trunc i64 %25 to i32
+  %31 = sub i32 %30, %26
+  %32 = icmp sle i32 %23, %31
+  %33 = icmp eq i32 %27, 0
+  %34 = icmp eq i32 %28, 0
+  %35 = and i1 %33, %34
+  %36 = or i1 %32, %35
+  %37 = and i1 %29, %36
+  call void @ilgpu.debug.assert(i1 %37, ptr %10)
+  %38 = load i32, ptr %6
+  %39 = call i32 @ComputeLinearIndex(ptr<%struct.0> %p0, i32 %38)
+  %40 = call i8 @get_Stride(ptr<%struct.0> %p0)
+  store i8 %40, ptr %3
+  %41 = load i32, ptr %9
+  %42 = call i32 @ComputeBufferLength(ptr<i8> %11, i32 %41)
+  %43 = call %view.i32 @get_BaseView(ptr<%struct.0> %p0)
+  store %view.i32 %43, ptr %4
+  %44 = load %view.i32, ptr %12
+  %45 = load i32, ptr %9
+  %46 = call i64 @op_Implicit(i32 %45)
+  %47 = call i8 @get_Stride(ptr<%struct.0> %p0)
   store %struct.0 null, ptr %13
-  %45 = call %view.i32 @ilgpu.view.sub(%view.i32 %41, i64 %36, i64 %39)
-  call void @.ctor(ptr<%struct.0> %13, %view.i32 %45, i64 %43, i8 %44)
-  %46 = load %struct.0, ptr %13
+  %48 = call %view.i32 @ilgpu.view.sub(%view.i32 %44, i64 %39, i64 %42)
+  call void @.ctor(ptr<%struct.0> %13, %view.i32 %48, i64 %46, i8 %47)
+  %49 = load %struct.0, ptr %13
   br label %bb2
 
 bb2:
-  ret %struct.0 %46
+  ret %struct.0 %49
 
 }
 

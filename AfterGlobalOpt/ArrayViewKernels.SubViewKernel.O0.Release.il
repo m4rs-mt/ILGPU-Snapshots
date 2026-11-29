@@ -38,51 +38,52 @@ entry:
   %17 = call i64 @get_Extent(ptr<%struct.0> addrspace(local) %0)
   store i64 %17, ptr %12
   %18 = call i64 @get_X(ptr<i64> addrspace(local) %12)
-  %19 = call i32 @get_X(ptr<i32> addrspace(local) %10)
+  %19 = call i32 @get_X(ptr<i32> addrspace(local) %11)
   %20 = call i32 @get_X(ptr<i32> addrspace(local) %11)
   %21 = call i64 @get_Extent(ptr<%struct.0> addrspace(local) %0)
   store i64 %21, ptr %12
   %22 = call i64 @get_X(ptr<i64> addrspace(local) %12)
   %23 = call i32 @get_X(ptr<i32> addrspace(local) %10)
-  %24 = call i32 @get_X(ptr<i32> addrspace(local) %11)
-  %25 = load i32, ptr %10
-  %26 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %0, i32 %25)
-  %27 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
-  store i8 %27, ptr %13
-  %28 = load i32, ptr %11
-  %29 = addrspacecast ptr %13 to ptr<i8>
-  %30 = call i32 @ComputeBufferLength(ptr<i8> %29, i32 %28)
-  %31 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %0)
-  %32 = load i32, ptr %11
-  %33 = call i64 @op_Implicit(i32 %32)
-  %34 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
+  %24 = call i32 @get_X(ptr<i32> addrspace(local) %10)
+  %25 = call i32 @get_X(ptr<i32> addrspace(local) %11)
+  %26 = load i32, ptr %10
+  %27 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %0, i32 %26)
+  %28 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
+  store i8 %28, ptr %13
+  %29 = load i32, ptr %11
+  %30 = addrspacecast ptr %13 to ptr<i8>
+  %31 = call i32 @ComputeBufferLength(ptr<i8> %30, i32 %29)
+  %32 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %0)
+  %33 = load i32, ptr %11
+  %34 = call i64 @op_Implicit(i32 %33)
+  %35 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
   store %struct.0 null, ptr %14
-  %35 = call %view.i32 @ilgpu.view.sub(%view.i32 %31, i64 %26, i64 %30)
-  call void @.ctor(ptr<%struct.0> addrspace(local) %14, %view.i32 %35, i64 %33, i8 %34)
-  %36 = load %struct.0, ptr %14
-  store %struct.0 %36, ptr %2
-  %37 = call i64 @get_Length(ptr<%struct.0> addrspace(local) %2)
-  call void @AssertIntIndexRange(i64 %37)
-  %38 = trunc i64 %37 to i32
-  %39 = icmp sge i32 %p0, %38
-  br i1 %39, label %bb2, label %bb1
+  %36 = call %view.i32 @ilgpu.view.sub(%view.i32 %32, i64 %27, i64 %31)
+  call void @.ctor(ptr<%struct.0> addrspace(local) %14, %view.i32 %36, i64 %34, i8 %35)
+  %37 = load %struct.0, ptr %14
+  store %struct.0 %37, ptr %2
+  %38 = call i64 @get_Length(ptr<%struct.0> addrspace(local) %2)
+  call void @AssertIntIndexRange(i64 %38)
+  %39 = trunc i64 %38 to i32
+  %40 = icmp sge i32 %p0, %39
+  br i1 %40, label %bb2, label %bb1
 
 bb1:
-  %40 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
-  %41 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
-  %42 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %2)
-  %43 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %2, i32 %p0)
-  %44 = getelementptr i32, ptr %42, i32 %43
-  %45 = load i32, ptr %44
-  %46 = getelementptr i32, ptr %40, i32 %41
-  store i32 %45, ptr %46
+  %41 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
+  %42 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
+  %43 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %2)
+  %44 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %2, i32 %p0)
+  %45 = getelementptr i32, ptr %43, i32 %44
+  %46 = load i32, ptr %45
+  %47 = getelementptr i32, ptr %41, i32 %42
+  store i32 %46, ptr %47
   br label %bb3
 
 bb2:
-  %47 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
-  %48 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
-  %49 = getelementptr i32, ptr %47, i32 %48
-  store i32 -1, ptr %49
+  %48 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
+  %49 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
+  %50 = getelementptr i32, ptr %48, i32 %49
+  store i32 -1, ptr %50
   br label %bb3
 
 bb3:
