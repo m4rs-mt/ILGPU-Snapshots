@@ -86,53 +86,61 @@ entry:
   store %view.i32 null, ptr %4
   %5 = alloca %struct.0, i32 1
   %6 = addrspacecast ptr %0 to ptr<i32>
-  %7 = addrspacecast ptr %1 to ptr<i32>
-  %8 = addrspacecast ptr %2 to ptr<i64>
-  %9 = call ptr @ilgpu.string("Index_Extent_X_out_of_bounds")
-  %10 = addrspacecast ptr %3 to ptr<i8>
-  %11 = addrspacecast ptr %4 to ptr<%view.i32>
-  %12 = addrspacecast ptr %5 to ptr<%struct.0>
+  %7 = addrspacecast ptr %2 to ptr<i64>
+  %8 = call ptr @ilgpu.string("Index_X_out_of_bounds")
+  %9 = addrspacecast ptr %1 to ptr<i32>
+  %10 = call ptr @ilgpu.string("Extent_X_out_of_bounds")
+  %11 = addrspacecast ptr %3 to ptr<i8>
+  %12 = addrspacecast ptr %4 to ptr<%view.i32>
+  %13 = addrspacecast ptr %5 to ptr<%struct.0>
   br label %bb1
 
 bb1:
-  %13 = call i32 @get_X(ptr<i32> %6)
   %14 = call i32 @get_X(ptr<i32> %6)
-  %15 = call i32 @get_X(ptr<i32> %7)
+  %15 = call i32 @get_X(ptr<i32> %6)
   %16 = call i64 @get_Extent(ptr<%struct.0> %p0)
   store i64 %16, ptr %2
-  %17 = call i64 @get_X(ptr<i64> %8)
-  %18 = call i32 @get_X(ptr<i32> %6)
-  %19 = call i32 @get_X(ptr<i32> %7)
-  %20 = icmp sge i32 %13, 0
-  %21 = add i32 %14, %15
-  %22 = trunc i64 %17 to i32
-  %23 = icmp sle i32 %21, %22
-  %24 = icmp eq i32 %18, 0
-  %25 = icmp eq i32 %19, 0
-  %26 = and i1 %24, %25
-  %27 = or i1 %23, %26
-  %28 = and i1 %20, %27
-  call void @ilgpu.debug.assert(i1 %28, ptr %9)
-  %29 = load i32, ptr %6
-  %30 = call i32 @ComputeLinearIndex(ptr<%struct.0> %p0, i32 %29)
-  %31 = call i8 @get_Stride(ptr<%struct.0> %p0)
-  store i8 %31, ptr %3
-  %32 = load i32, ptr %7
-  %33 = call i32 @ComputeBufferLength(ptr<i8> %10, i32 %32)
-  %34 = call %view.i32 @get_BaseView(ptr<%struct.0> %p0)
-  store %view.i32 %34, ptr %4
-  %35 = load %view.i32, ptr %11
-  %36 = load i32, ptr %7
-  %37 = call i64 @op_Implicit(i32 %36)
-  %38 = call i8 @get_Stride(ptr<%struct.0> %p0)
-  store %struct.0 null, ptr %12
-  %39 = call %view.i32 @ilgpu.view.sub(%view.i32 %35, i64 %30, i64 %33)
-  call void @.ctor(ptr<%struct.0> %12, %view.i32 %39, i64 %37, i8 %38)
-  %40 = load %struct.0, ptr %12
+  %17 = call i64 @get_X(ptr<i64> %7)
+  %18 = icmp sge i32 %14, 0
+  %19 = trunc i64 %17 to i32
+  %20 = icmp sle i32 %15, %19
+  %21 = and i1 %18, %20
+  call void @ilgpu.debug.assert(i1 %21, ptr %8)
+  %22 = call i32 @get_X(ptr<i32> %6)
+  %23 = call i32 @get_X(ptr<i32> %9)
+  %24 = call i64 @get_Extent(ptr<%struct.0> %p0)
+  store i64 %24, ptr %2
+  %25 = call i64 @get_X(ptr<i64> %7)
+  %26 = call i32 @get_X(ptr<i32> %6)
+  %27 = call i32 @get_X(ptr<i32> %9)
+  %28 = add i32 %22, %23
+  %29 = trunc i64 %25 to i32
+  %30 = icmp sle i32 %28, %29
+  %31 = icmp eq i32 %26, 0
+  %32 = icmp eq i32 %27, 0
+  %33 = and i1 %31, %32
+  %34 = or i1 %30, %33
+  call void @ilgpu.debug.assert(i1 %34, ptr %10)
+  %35 = load i32, ptr %6
+  %36 = call i32 @ComputeLinearIndex(ptr<%struct.0> %p0, i32 %35)
+  %37 = call i8 @get_Stride(ptr<%struct.0> %p0)
+  store i8 %37, ptr %3
+  %38 = load i32, ptr %9
+  %39 = call i32 @ComputeBufferLength(ptr<i8> %11, i32 %38)
+  %40 = call %view.i32 @get_BaseView(ptr<%struct.0> %p0)
+  store %view.i32 %40, ptr %4
+  %41 = load %view.i32, ptr %12
+  %42 = load i32, ptr %9
+  %43 = call i64 @op_Implicit(i32 %42)
+  %44 = call i8 @get_Stride(ptr<%struct.0> %p0)
+  store %struct.0 null, ptr %13
+  %45 = call %view.i32 @ilgpu.view.sub(%view.i32 %41, i64 %36, i64 %39)
+  call void @.ctor(ptr<%struct.0> %13, %view.i32 %45, i64 %43, i8 %44)
+  %46 = load %struct.0, ptr %13
   br label %bb2
 
 bb2:
-  ret %struct.0 %40
+  ret %struct.0 %46
 
 }
 
