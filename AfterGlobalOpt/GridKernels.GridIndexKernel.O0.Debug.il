@@ -11,9 +11,8 @@ entry:
   %1 = call %view.i64 @get_BaseView(ptr<%struct.0> addrspace(local) %0)
   %2 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %0, i32 %p0)
   %3 = getelementptr i64, ptr %1, i32 %2
-  %4 = call i32 @ilgpu.grid.index()
-  %5 = sext i32 %4 to i64
-  store i64 %5, ptr %3
+  %4 = call i64 @ilgpu.grid.index()
+  store i64 %4, ptr %3
   ret void
 
 }

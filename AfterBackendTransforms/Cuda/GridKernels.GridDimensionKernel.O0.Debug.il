@@ -25,9 +25,8 @@ entry:
   %14 = extractvalue %struct.1 %p1, 0 [Span: 2]
   %15 = extractvalue %struct.0 %14, 0
   %16 = getelementptr i64, ptr %15, i32 %p0
-  %17 = call i32 @ilgpu.grid.dim()
-  %18 = sext i32 %17 to i64
-  store i64 %18, ptr %16
+  %17 = call i64 @ilgpu.grid.dim()
+  store i64 %17, ptr %16
   ret void
 
 }

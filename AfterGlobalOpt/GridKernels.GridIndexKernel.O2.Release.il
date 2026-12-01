@@ -8,9 +8,8 @@ define void @GridIndexKernel(i32 %p0, %struct.0 %p1) {
 entry:
   %0 = extractvalue %struct.0 %p1, 0
   %1 = getelementptr i64, ptr %0, i32 %p0
-  %2 = call i32 @ilgpu.grid.index()
-  %3 = sext i32 %2 to i64
-  store i64 %3, ptr %1
+  %2 = call i64 @ilgpu.grid.index()
+  store i64 %2, ptr %1
   ret void
 
 }

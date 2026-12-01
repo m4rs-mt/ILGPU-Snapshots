@@ -8,13 +8,12 @@ entry:
   %0 = alloca %struct.0, i32 1
   store %struct.0 %p1, ptr %0
   %1 = addrspacecast ptr %0 to ptr<%struct.0>
-  %2 = call i32 @ilgpu.grid.dim()
-  %3 = sext i32 %2 to i64
+  %2 = call i64 @ilgpu.grid.dim()
   br label %bb1
 
 bb1:
-  %4 = call ptr<i64> @get_Item(ptr<%struct.0> %1, i32 %p0)
-  store i64 %3, ptr %4
+  %3 = call ptr<i64> @get_Item(ptr<%struct.0> %1, i32 %p0)
+  store i64 %2, ptr %3
   ret void
 
 }

@@ -9,9 +9,8 @@ entry:
   %0 = extractvalue %struct.1 %p1, 0 [Span: 2]
   %1 = extractvalue %struct.0 %0, 0
   %2 = getelementptr i64, ptr %1, i32 %p0
-  %3 = call i32 @ilgpu.grid.dim()
-  %4 = sext i32 %3 to i64
-  store i64 %4, ptr %2
+  %3 = call i64 @ilgpu.grid.dim()
+  store i64 %3, ptr %2
   ret void
 
 }
