@@ -29,19 +29,20 @@ entry:
   %17 = shl i32 %p0, 1
   %18 = add i32 %17, 1
   %19 = getelementptr i64, ptr %16, i32 %18
-  %20 = sub i64 %12, %13
-  %21 = call %view.i32 @ilgpu.view.sub(%view.i32 %4, i64 %13, i64 %20)
-  %22 = call i64 @ilgpu.view.length(%view.i32 %21)
-  store i64 %22, ptr %19
-  %23 = icmp ne i32 %p0, 0
-  %24 = call i64 @ilgpu.view.length(%view.i32 %21)
-  %25 = icmp sle i64 %24, 0
-  %26 = or i1 %23, %25
-  %27 = getelementptr i32, ptr %21, i32 0
-  br i1 %26, label %bb2, label %bb1
+  %20 = call i64 @ilgpu.view.length(%view.i32 %4)
+  %21 = sub i64 %20, %13
+  %22 = call %view.i32 @ilgpu.view.sub(%view.i32 %4, i64 %13, i64 %21)
+  %23 = call i64 @ilgpu.view.length(%view.i32 %22)
+  store i64 %23, ptr %19
+  %24 = icmp ne i32 %p0, 0
+  %25 = call i64 @ilgpu.view.length(%view.i32 %22)
+  %26 = icmp sle i64 %25, 0
+  %27 = or i1 %24, %26
+  %28 = getelementptr i32, ptr %22, i32 0
+  br i1 %27, label %bb2, label %bb1
 
 bb1:
-  store i32 1, ptr %27
+  store i32 1, ptr %28
   br label %bb2
 
 bb2:

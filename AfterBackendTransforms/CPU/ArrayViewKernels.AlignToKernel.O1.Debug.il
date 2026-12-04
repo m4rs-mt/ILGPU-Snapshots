@@ -61,19 +61,20 @@ entry:
   call void @ilgpu.debug.assert(i1 %44, ptr %45)
   %46 = extractvalue %struct.1 %p2, 0
   %47 = getelementptr i64, ptr %46, i32 %36
-  %48 = sub i64 %26, %27
-  %49 = call %view.i32 @ilgpu.view.sub(%view.i32 %18, i64 %27, i64 %48)
-  %50 = call i64 @ilgpu.view.length(%view.i32 %49)
-  store i64 %50, ptr %47
-  %51 = icmp ne i32 %p0, 0
-  %52 = call i64 @ilgpu.view.length(%view.i32 %49)
-  %53 = icmp sle i64 %52, 0
-  %54 = or i1 %51, %53
-  %55 = getelementptr i32, ptr %49, i32 0
-  br i1 %54, label %bb2, label %bb1
+  %48 = call i64 @ilgpu.view.length(%view.i32 %18)
+  %49 = sub i64 %48, %27
+  %50 = call %view.i32 @ilgpu.view.sub(%view.i32 %18, i64 %27, i64 %49)
+  %51 = call i64 @ilgpu.view.length(%view.i32 %50)
+  store i64 %51, ptr %47
+  %52 = icmp ne i32 %p0, 0
+  %53 = call i64 @ilgpu.view.length(%view.i32 %50)
+  %54 = icmp sle i64 %53, 0
+  %55 = or i1 %52, %54
+  %56 = getelementptr i32, ptr %50, i32 0
+  br i1 %55, label %bb2, label %bb1
 
 bb1:
-  store i32 1, ptr %55
+  store i32 1, ptr %56
   br label %bb2
 
 bb2:
