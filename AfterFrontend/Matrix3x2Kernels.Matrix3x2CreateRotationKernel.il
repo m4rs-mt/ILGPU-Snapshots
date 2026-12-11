@@ -260,31 +260,122 @@ define %struct.1 @CreateRotation(float %p0) {
 entry:
   %0 = alloca %struct.1, i32 1
   store %struct.1 null, ptr %0
-  %1 = addrspacecast ptr %0 to ptr<%struct.1>
-  %2 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 0
-  %3 = addrspacecast ptr %2 to ptr<float>
-  %4 = call float @llvm.cos.float(float %p0)
-  %5 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 1
-  %6 = addrspacecast ptr %5 to ptr<float>
-  %7 = call float @llvm.sin.float(float %p0)
-  %8 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 2
-  %9 = addrspacecast ptr %8 to ptr<float>
-  %10 = fneg float %7
-  %11 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 3
-  %12 = addrspacecast ptr %11 to ptr<float>
+  %1 = call float @ilgpu.ieee_rem.float(float %p0, float 6.28318548)
+  %2 = fcmp ule float %1, -1.74532943E-05
+  %3 = fcmp olt float %1, 1.74532943E-05
   br label %bb1
 
 bb1:
-  store %struct.1 null, ptr %1
-  store float %4, ptr %3
-  store float %7, ptr %6
-  store float %10, ptr %9
-  store float %4, ptr %12
-  %13 = load %struct.1, ptr %1
-  br label %bb2
+  br i1 %2, label %bb3, label %bb2
 
 bb2:
-  ret %struct.1 %13
+  br label %bb4
+
+bb3:
+  br label %bb4
+
+bb4:
+  %4 = phi i1 [ %3, %bb2 ], [ false, %bb3 ]
+  %5 = phi float [ %1, %bb2 ], [ %1, %bb3 ]
+  %6 = phi ptr<%struct.1> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
+  %7 = xor i1 %4, -1
+  %8 = fcmp ule float %5, 1.57077897
+  %9 = fcmp olt float %5, 1.57081378
+  br i1 %7, label %bb6, label %bb5
+
+bb5:
+  br label %bb22
+
+bb6:
+  br i1 %8, label %bb8, label %bb7
+
+bb7:
+  br label %bb9
+
+bb8:
+  br label %bb9
+
+bb9:
+  %10 = phi i1 [ %9, %bb7 ], [ false, %bb8 ]
+  %11 = phi float [ %5, %bb7 ], [ %5, %bb8 ]
+  %12 = phi ptr<%struct.1> addrspace(local) [ %6, %bb7 ], [ %6, %bb8 ]
+  %13 = xor i1 %10, -1
+  %14 = fcmp olt float %11, -3.14157534
+  %15 = fcmp ogt float %11, 3.14157534
+  br i1 %13, label %bb11, label %bb10
+
+bb10:
+  br label %bb22
+
+bb11:
+  br i1 %14, label %bb13, label %bb12
+
+bb12:
+  br label %bb14
+
+bb13:
+  br label %bb14
+
+bb14:
+  %16 = phi i1 [ %15, %bb12 ], [ true, %bb13 ]
+  %17 = phi float [ %11, %bb12 ], [ %11, %bb13 ]
+  %18 = phi ptr<%struct.1> addrspace(local) [ %12, %bb12 ], [ %12, %bb13 ]
+  %19 = xor i1 %16, -1
+  %20 = fcmp ule float %17, -1.57081378
+  %21 = fcmp olt float %17, -1.57077897
+  br i1 %19, label %bb16, label %bb15
+
+bb15:
+  br label %bb22
+
+bb16:
+  br i1 %20, label %bb18, label %bb17
+
+bb17:
+  br label %bb19
+
+bb18:
+  br label %bb19
+
+bb19:
+  %22 = phi i1 [ %21, %bb17 ], [ false, %bb18 ]
+  %23 = phi float [ %17, %bb17 ], [ %17, %bb18 ]
+  %24 = phi ptr<%struct.1> addrspace(local) [ %18, %bb17 ], [ %18, %bb18 ]
+  %25 = xor i1 %22, -1
+  %26 = call float @llvm.cos.float(float %23)
+  %27 = call float @llvm.sin.float(float %23)
+  br i1 %25, label %bb21, label %bb20
+
+bb20:
+  br label %bb22
+
+bb21:
+  br label %bb22
+
+bb22:
+  %28 = phi ptr<%struct.1> addrspace(local) [ %6, %bb5 ], [ %12, %bb10 ], [ %18, %bb15 ], [ %24, %bb20 ], [ %24, %bb21 ]
+  %29 = phi float [ 1.0, %bb5 ], [ 0.0, %bb10 ], [ -1.0, %bb15 ], [ 0.0, %bb20 ], [ %26, %bb21 ]
+  %30 = phi float [ 0.0, %bb5 ], [ 1.0, %bb10 ], [ 0.0, %bb15 ], [ -1.0, %bb20 ], [ %27, %bb21 ]
+  %31 = addrspacecast ptr %28 to ptr<%struct.1>
+  store %struct.1 null, ptr %31
+  %32 = getelementptr inbounds %struct.1, ptr %28, i32 0, i32 0
+  %33 = addrspacecast ptr %32 to ptr<float>
+  store float %29, ptr %33
+  %34 = getelementptr inbounds %struct.1, ptr %28, i32 0, i32 1
+  %35 = addrspacecast ptr %34 to ptr<float>
+  store float %30, ptr %35
+  %36 = getelementptr inbounds %struct.1, ptr %28, i32 0, i32 2
+  %37 = addrspacecast ptr %36 to ptr<float>
+  %38 = fneg float %30
+  store float %38, ptr %37
+  %39 = getelementptr inbounds %struct.1, ptr %28, i32 0, i32 3
+  %40 = addrspacecast ptr %39 to ptr<float>
+  store float %29, ptr %40
+  %41 = load %struct.1, ptr %31
+  br label %bb23
+
+bb23:
+  ret %struct.1 %41
 
 }
 

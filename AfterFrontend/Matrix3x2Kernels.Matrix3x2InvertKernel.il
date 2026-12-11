@@ -278,63 +278,74 @@ entry:
   %4 = extractvalue %struct.1 %p0, 1
   %5 = fmul float %3, %4
   %6 = fsub float %2, %5
-  %7 = call float @llvm.fabs.float(float %6)
-  %8 = fcmp uge float %7, 1E-30
-  %9 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 0
-  %10 = extractvalue %struct.1 %p0, 3
-  %11 = fdiv float 1.0, %6
-  %12 = fmul float %10, %11
-  %13 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 1
-  %14 = extractvalue %struct.1 %p0, 1
-  %15 = fneg float %14
-  %16 = fmul float %15, %11
-  %17 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 2
-  %18 = extractvalue %struct.1 %p0, 2
-  %19 = fneg float %18
-  %20 = fmul float %19, %11
-  %21 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 3
-  %22 = extractvalue %struct.1 %p0, 0
-  %23 = fmul float %22, %11
-  %24 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 4
-  %25 = extractvalue %struct.1 %p0, 2
-  %26 = extractvalue %struct.1 %p0, 5
-  %27 = fmul float %25, %26
-  %28 = extractvalue %struct.1 %p0, 4
-  %29 = extractvalue %struct.1 %p0, 3
-  %30 = fmul float %28, %29
-  %31 = fsub float %27, %30
-  %32 = fmul float %31, %11
-  %33 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 5
-  %34 = extractvalue %struct.1 %p0, 4
-  %35 = extractvalue %struct.1 %p0, 1
-  %36 = fmul float %34, %35
-  %37 = extractvalue %struct.1 %p0, 0
-  %38 = extractvalue %struct.1 %p0, 5
-  %39 = fmul float %37, %38
-  %40 = fsub float %36, %39
-  %41 = fmul float %40, %11
+  %7 = fcmp une float %6, 0.0
+  %8 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 0
+  %9 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 1
+  %10 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 2
+  %11 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 3
+  %12 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 4
+  %13 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 5
+  %14 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 0
+  %15 = extractvalue %struct.1 %p0, 3
+  %16 = fdiv float 1.0, %6
+  %17 = fmul float %15, %16
+  %18 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 1
+  %19 = extractvalue %struct.1 %p0, 1
+  %20 = fneg float %19
+  %21 = fmul float %20, %16
+  %22 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 2
+  %23 = extractvalue %struct.1 %p0, 2
+  %24 = fneg float %23
+  %25 = fmul float %24, %16
+  %26 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 3
+  %27 = extractvalue %struct.1 %p0, 0
+  %28 = fmul float %27, %16
+  %29 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 4
+  %30 = extractvalue %struct.1 %p0, 2
+  %31 = extractvalue %struct.1 %p0, 5
+  %32 = fmul float %30, %31
+  %33 = extractvalue %struct.1 %p0, 4
+  %34 = extractvalue %struct.1 %p0, 3
+  %35 = fmul float %33, %34
+  %36 = fsub float %32, %35
+  %37 = fmul float %36, %16
+  %38 = getelementptr inbounds %struct.1, ptr %p1, i32 0, i32 5
+  %39 = extractvalue %struct.1 %p0, 4
+  %40 = extractvalue %struct.1 %p0, 1
+  %41 = fmul float %39, %40
+  %42 = extractvalue %struct.1 %p0, 0
+  %43 = extractvalue %struct.1 %p0, 5
+  %44 = fmul float %42, %43
+  %45 = fsub float %41, %44
+  %46 = fmul float %45, %16
   br label %bb1
 
 bb1:
-  br i1 %8, label %bb3, label %bb2
+  br i1 %7, label %bb3, label %bb2
 
 bb2:
   store %struct.1 null, ptr %p1
+  store float nan, ptr %8
+  store float nan, ptr %9
+  store float nan, ptr %10
+  store float nan, ptr %11
+  store float nan, ptr %12
+  store float nan, ptr %13
   br label %bb4
 
 bb3:
   store %struct.1 null, ptr %p1
-  store float %12, ptr %9
-  store float %16, ptr %13
-  store float %20, ptr %17
-  store float %23, ptr %21
-  store float %32, ptr %24
-  store float %41, ptr %33
+  store float %17, ptr %14
+  store float %21, ptr %18
+  store float %25, ptr %22
+  store float %28, ptr %26
+  store float %37, ptr %29
+  store float %46, ptr %38
   br label %bb4
 
 bb4:
-  %42 = phi i1 [ false, %bb2 ], [ true, %bb3 ]
-  ret i1 %42
+  %47 = phi i1 [ false, %bb2 ], [ true, %bb3 ]
+  ret i1 %47
 
 }
 

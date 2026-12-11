@@ -236,14 +236,53 @@ entry:
   %1 = addrspacecast ptr %0 to ptr<%struct.1>
   %2 = extractvalue %struct.1 %p0, 0
   %3 = extractvalue %struct.1 %p1, 0
-  %4 = fcmp ogt float %2, %3
-  %5 = extractvalue %struct.1 %p1, 0
-  %6 = extractvalue %struct.1 %p0, 0
+  %4 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 0
+  %5 = addrspacecast ptr %4 to ptr<float>
+  %6 = extractvalue %struct.1 %p0, 1
+  %7 = extractvalue %struct.1 %p1, 1
+  %8 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 1
+  %9 = addrspacecast ptr %8 to ptr<float>
+  %10 = extractvalue %struct.1 %p0, 2
+  %11 = extractvalue %struct.1 %p1, 2
+  %12 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 2
+  %13 = addrspacecast ptr %12 to ptr<float>
+  %14 = extractvalue %struct.1 %p0, 3
+  %15 = extractvalue %struct.1 %p1, 3
+  %16 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 3
+  %17 = addrspacecast ptr %16 to ptr<float>
   br label %bb1
 
 bb1:
   store %struct.1 null, ptr %1
-  br i1 %4, label %bb3, label %bb2
+  %18 = call float @Max(float %2, float %3)
+  store float %18, ptr %5
+  %19 = call float @Max(float %6, float %7)
+  store float %19, ptr %9
+  %20 = call float @Max(float %10, float %11)
+  store float %20, ptr %13
+  %21 = call float @Max(float %14, float %15)
+  store float %21, ptr %17
+  %22 = load %struct.1, ptr %1
+  br label %bb2
+
+bb2:
+  ret %struct.1 %22
+
+}
+
+define float @Max(float %p0, float %p1) {
+entry:
+  %0 = fcmp ogt float %p0, %p1
+  %1 = fcmp uno float %p0, %p0
+  %2 = or i1 %0, %1
+  %3 = fcmp oeq float %p0, %p1
+  br label %bb1
+
+bb1:
+  %4 = call i1 @IsNegative(float %p1)
+  %5 = and i1 %3, %4
+  %6 = or i1 %2, %5
+  br i1 %6, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -252,84 +291,11 @@ bb3:
   br label %bb4
 
 bb4:
-  %7 = phi float [ %5, %bb2 ], [ %6, %bb3 ]
-  %8 = phi ptr<%struct.1> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
-  %9 = phi ptr<%struct.1> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
-  %10 = phi %struct.1 [ %p0, %bb2 ], [ %p0, %bb3 ]
-  %11 = phi %struct.1 [ %p1, %bb2 ], [ %p1, %bb3 ]
-  %12 = getelementptr inbounds %struct.1, ptr %8, i32 0, i32 0
-  %13 = addrspacecast ptr %12 to ptr<float>
-  store float %7, ptr %13
-  %14 = extractvalue %struct.1 %10, 1
-  %15 = extractvalue %struct.1 %11, 1
-  %16 = fcmp ogt float %14, %15
-  %17 = extractvalue %struct.1 %11, 1
-  %18 = extractvalue %struct.1 %10, 1
-  br i1 %16, label %bb6, label %bb5
+  %7 = phi float [ %p1, %bb2 ], [ %p0, %bb3 ]
+  br label %bb5
 
 bb5:
-  br label %bb7
-
-bb6:
-  br label %bb7
-
-bb7:
-  %19 = phi float [ %17, %bb5 ], [ %18, %bb6 ]
-  %20 = phi ptr<%struct.1> addrspace(local) [ %9, %bb5 ], [ %9, %bb6 ]
-  %21 = phi ptr<%struct.1> addrspace(local) [ %9, %bb5 ], [ %9, %bb6 ]
-  %22 = phi %struct.1 [ %10, %bb5 ], [ %10, %bb6 ]
-  %23 = phi %struct.1 [ %11, %bb5 ], [ %11, %bb6 ]
-  %24 = getelementptr inbounds %struct.1, ptr %20, i32 0, i32 1
-  %25 = addrspacecast ptr %24 to ptr<float>
-  store float %19, ptr %25
-  %26 = extractvalue %struct.1 %22, 2
-  %27 = extractvalue %struct.1 %23, 2
-  %28 = fcmp ogt float %26, %27
-  %29 = extractvalue %struct.1 %23, 2
-  %30 = extractvalue %struct.1 %22, 2
-  br i1 %28, label %bb9, label %bb8
-
-bb8:
-  br label %bb10
-
-bb9:
-  br label %bb10
-
-bb10:
-  %31 = phi float [ %29, %bb8 ], [ %30, %bb9 ]
-  %32 = phi ptr<%struct.1> addrspace(local) [ %21, %bb8 ], [ %21, %bb9 ]
-  %33 = phi ptr<%struct.1> addrspace(local) [ %21, %bb8 ], [ %21, %bb9 ]
-  %34 = phi %struct.1 [ %22, %bb8 ], [ %22, %bb9 ]
-  %35 = phi %struct.1 [ %23, %bb8 ], [ %23, %bb9 ]
-  %36 = getelementptr inbounds %struct.1, ptr %32, i32 0, i32 2
-  %37 = addrspacecast ptr %36 to ptr<float>
-  store float %31, ptr %37
-  %38 = extractvalue %struct.1 %34, 3
-  %39 = extractvalue %struct.1 %35, 3
-  %40 = fcmp ogt float %38, %39
-  %41 = extractvalue %struct.1 %35, 3
-  %42 = extractvalue %struct.1 %34, 3
-  br i1 %40, label %bb12, label %bb11
-
-bb11:
-  br label %bb13
-
-bb12:
-  br label %bb13
-
-bb13:
-  %43 = phi float [ %41, %bb11 ], [ %42, %bb12 ]
-  %44 = phi ptr<%struct.1> addrspace(local) [ %33, %bb11 ], [ %33, %bb12 ]
-  %45 = phi ptr<%struct.1> addrspace(local) [ %33, %bb11 ], [ %33, %bb12 ]
-  %46 = getelementptr inbounds %struct.1, ptr %44, i32 0, i32 3
-  %47 = addrspacecast ptr %46 to ptr<float>
-  store float %43, ptr %47
-  %48 = addrspacecast ptr %45 to ptr<%struct.1>
-  %49 = load %struct.1, ptr %48
-  br label %bb14
-
-bb14:
-  ret %struct.1 %49
+  ret float %7
 
 }
 
@@ -340,14 +306,53 @@ entry:
   %1 = addrspacecast ptr %0 to ptr<%struct.1>
   %2 = extractvalue %struct.1 %p0, 0
   %3 = extractvalue %struct.1 %p1, 0
-  %4 = fcmp olt float %2, %3
-  %5 = extractvalue %struct.1 %p1, 0
-  %6 = extractvalue %struct.1 %p0, 0
+  %4 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 0
+  %5 = addrspacecast ptr %4 to ptr<float>
+  %6 = extractvalue %struct.1 %p0, 1
+  %7 = extractvalue %struct.1 %p1, 1
+  %8 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 1
+  %9 = addrspacecast ptr %8 to ptr<float>
+  %10 = extractvalue %struct.1 %p0, 2
+  %11 = extractvalue %struct.1 %p1, 2
+  %12 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 2
+  %13 = addrspacecast ptr %12 to ptr<float>
+  %14 = extractvalue %struct.1 %p0, 3
+  %15 = extractvalue %struct.1 %p1, 3
+  %16 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 3
+  %17 = addrspacecast ptr %16 to ptr<float>
   br label %bb1
 
 bb1:
   store %struct.1 null, ptr %1
-  br i1 %4, label %bb3, label %bb2
+  %18 = call float @Min(float %2, float %3)
+  store float %18, ptr %5
+  %19 = call float @Min(float %6, float %7)
+  store float %19, ptr %9
+  %20 = call float @Min(float %10, float %11)
+  store float %20, ptr %13
+  %21 = call float @Min(float %14, float %15)
+  store float %21, ptr %17
+  %22 = load %struct.1, ptr %1
+  br label %bb2
+
+bb2:
+  ret %struct.1 %22
+
+}
+
+define float @Min(float %p0, float %p1) {
+entry:
+  %0 = fcmp olt float %p0, %p1
+  %1 = fcmp uno float %p0, %p0
+  %2 = or i1 %0, %1
+  %3 = fcmp oeq float %p0, %p1
+  br label %bb1
+
+bb1:
+  %4 = call i1 @IsNegative(float %p0)
+  %5 = and i1 %3, %4
+  %6 = or i1 %2, %5
+  br i1 %6, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -356,84 +361,23 @@ bb3:
   br label %bb4
 
 bb4:
-  %7 = phi float [ %5, %bb2 ], [ %6, %bb3 ]
-  %8 = phi ptr<%struct.1> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
-  %9 = phi ptr<%struct.1> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
-  %10 = phi %struct.1 [ %p0, %bb2 ], [ %p0, %bb3 ]
-  %11 = phi %struct.1 [ %p1, %bb2 ], [ %p1, %bb3 ]
-  %12 = getelementptr inbounds %struct.1, ptr %8, i32 0, i32 0
-  %13 = addrspacecast ptr %12 to ptr<float>
-  store float %7, ptr %13
-  %14 = extractvalue %struct.1 %10, 1
-  %15 = extractvalue %struct.1 %11, 1
-  %16 = fcmp olt float %14, %15
-  %17 = extractvalue %struct.1 %11, 1
-  %18 = extractvalue %struct.1 %10, 1
-  br i1 %16, label %bb6, label %bb5
+  %7 = phi float [ %p1, %bb2 ], [ %p0, %bb3 ]
+  br label %bb5
 
 bb5:
-  br label %bb7
+  ret float %7
 
-bb6:
-  br label %bb7
+}
 
-bb7:
-  %19 = phi float [ %17, %bb5 ], [ %18, %bb6 ]
-  %20 = phi ptr<%struct.1> addrspace(local) [ %9, %bb5 ], [ %9, %bb6 ]
-  %21 = phi ptr<%struct.1> addrspace(local) [ %9, %bb5 ], [ %9, %bb6 ]
-  %22 = phi %struct.1 [ %10, %bb5 ], [ %10, %bb6 ]
-  %23 = phi %struct.1 [ %11, %bb5 ], [ %11, %bb6 ]
-  %24 = getelementptr inbounds %struct.1, ptr %20, i32 0, i32 1
-  %25 = addrspacecast ptr %24 to ptr<float>
-  store float %19, ptr %25
-  %26 = extractvalue %struct.1 %22, 2
-  %27 = extractvalue %struct.1 %23, 2
-  %28 = fcmp olt float %26, %27
-  %29 = extractvalue %struct.1 %23, 2
-  %30 = extractvalue %struct.1 %22, 2
-  br i1 %28, label %bb9, label %bb8
+define i1 @IsNegative(float %p0) {
+entry:
+  %0 = bitcast float %p0 to i32
+  %1 = and i32 %0, -2147483648
+  %2 = icmp ugt i32 %1, 0
+  br label %bb1
 
-bb8:
-  br label %bb10
-
-bb9:
-  br label %bb10
-
-bb10:
-  %31 = phi float [ %29, %bb8 ], [ %30, %bb9 ]
-  %32 = phi ptr<%struct.1> addrspace(local) [ %21, %bb8 ], [ %21, %bb9 ]
-  %33 = phi ptr<%struct.1> addrspace(local) [ %21, %bb8 ], [ %21, %bb9 ]
-  %34 = phi %struct.1 [ %22, %bb8 ], [ %22, %bb9 ]
-  %35 = phi %struct.1 [ %23, %bb8 ], [ %23, %bb9 ]
-  %36 = getelementptr inbounds %struct.1, ptr %32, i32 0, i32 2
-  %37 = addrspacecast ptr %36 to ptr<float>
-  store float %31, ptr %37
-  %38 = extractvalue %struct.1 %34, 3
-  %39 = extractvalue %struct.1 %35, 3
-  %40 = fcmp olt float %38, %39
-  %41 = extractvalue %struct.1 %35, 3
-  %42 = extractvalue %struct.1 %34, 3
-  br i1 %40, label %bb12, label %bb11
-
-bb11:
-  br label %bb13
-
-bb12:
-  br label %bb13
-
-bb13:
-  %43 = phi float [ %41, %bb11 ], [ %42, %bb12 ]
-  %44 = phi ptr<%struct.1> addrspace(local) [ %33, %bb11 ], [ %33, %bb12 ]
-  %45 = phi ptr<%struct.1> addrspace(local) [ %33, %bb11 ], [ %33, %bb12 ]
-  %46 = getelementptr inbounds %struct.1, ptr %44, i32 0, i32 3
-  %47 = addrspacecast ptr %46 to ptr<float>
-  store float %43, ptr %47
-  %48 = addrspacecast ptr %45 to ptr<%struct.1>
-  %49 = load %struct.1, ptr %48
-  br label %bb14
-
-bb14:
-  ret %struct.1 %49
+bb1:
+  ret i1 %2
 
 }
 

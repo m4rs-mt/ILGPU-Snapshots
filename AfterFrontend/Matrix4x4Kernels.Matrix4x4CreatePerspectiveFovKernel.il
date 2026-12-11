@@ -290,38 +290,68 @@ define %struct.1 @CreatePerspectiveFieldOfView(float %p0, float %p1, float %p2, 
 entry:
   %0 = alloca %struct.1, i32 1
   store %struct.1 null, ptr %0
-  %1 = addrspacecast ptr %0 to ptr<%struct.1>
-  %2 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 0
-  %3 = addrspacecast ptr %2 to ptr<float>
+  %1 = fcmp oeq float %p3, +infinity
+  %2 = fsub float %p2, %p3
+  %3 = fdiv float %p3, %2
   %4 = fmul float %p0, 0.5
   %5 = call float @ilgpu.tan.float(float %4)
   %6 = fdiv float 1.0, %5
   %7 = fdiv float %6, %p1
-  %8 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 5
-  %9 = addrspacecast ptr %8 to ptr<float>
-  %10 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 10
-  %11 = addrspacecast ptr %10 to ptr<float>
-  %12 = fsub float %p2, %p3
-  %13 = fdiv float %p3, %12
-  %14 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 11
-  %15 = addrspacecast ptr %14 to ptr<float>
-  %16 = getelementptr inbounds %struct.1, ptr %0, i32 0, i32 14
-  %17 = addrspacecast ptr %16 to ptr<float>
-  %18 = fmul float %p2, %13
   br label %bb1
 
 bb1:
-  store %struct.1 null, ptr %1
-  store float %7, ptr %3
-  store float %6, ptr %9
-  store float %13, ptr %11
-  store float -1.0, ptr %15
-  store float %18, ptr %17
-  %19 = load %struct.1, ptr %1
-  br label %bb2
+  br i1 %1, label %bb3, label %bb2
 
 bb2:
-  ret %struct.1 %19
+  br label %bb4
+
+bb3:
+  br label %bb4
+
+bb4:
+  %8 = phi float [ %3, %bb2 ], [ -1.0, %bb3 ]
+  %9 = phi ptr<%struct.1> addrspace(local) [ %0, %bb2 ], [ %0, %bb3 ]
+  %10 = phi float [ %7, %bb2 ], [ %7, %bb3 ]
+  %11 = phi float [ %6, %bb2 ], [ %6, %bb3 ]
+  %12 = phi i1 [ %1, %bb2 ], [ %1, %bb3 ]
+  %13 = phi float [ %p2, %bb2 ], [ %p2, %bb3 ]
+  %14 = addrspacecast ptr %9 to ptr<%struct.1>
+  store %struct.1 null, ptr %14
+  %15 = getelementptr inbounds %struct.1, ptr %9, i32 0, i32 0
+  %16 = addrspacecast ptr %15 to ptr<float>
+  store float %10, ptr %16
+  %17 = getelementptr inbounds %struct.1, ptr %9, i32 0, i32 5
+  %18 = addrspacecast ptr %17 to ptr<float>
+  store float %11, ptr %18
+  %19 = getelementptr inbounds %struct.1, ptr %9, i32 0, i32 10
+  %20 = addrspacecast ptr %19 to ptr<float>
+  store float %8, ptr %20
+  %21 = getelementptr inbounds %struct.1, ptr %9, i32 0, i32 11
+  %22 = addrspacecast ptr %21 to ptr<float>
+  store float -1.0, ptr %22
+  %23 = fmul float %13, %8
+  %24 = fneg float %13
+  br i1 %12, label %bb6, label %bb5
+
+bb5:
+  br label %bb7
+
+bb6:
+  br label %bb7
+
+bb7:
+  %25 = phi float [ %23, %bb5 ], [ %24, %bb6 ]
+  %26 = phi ptr<%struct.1> addrspace(local) [ %9, %bb5 ], [ %9, %bb6 ]
+  %27 = phi ptr<%struct.1> addrspace(local) [ %9, %bb5 ], [ %9, %bb6 ]
+  %28 = getelementptr inbounds %struct.1, ptr %26, i32 0, i32 14
+  %29 = addrspacecast ptr %28 to ptr<float>
+  store float %25, ptr %29
+  %30 = addrspacecast ptr %27 to ptr<%struct.1>
+  %31 = load %struct.1, ptr %30
+  br label %bb8
+
+bb8:
+  ret %struct.1 %31
 
 }
 
