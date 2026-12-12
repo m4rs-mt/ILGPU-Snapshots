@@ -71,7 +71,6 @@ entry:
   %49 = add i32 %11, 64
   %50 = getelementptr i32, ptr %0, i32 %49
   %51 = load i32, ptr %50
-  call void @ilgpu.barrier.group()
   %52 = getelementptr i32, ptr %p1, i32 %p0
   %53 = add i32 %51, %9
   store i32 %53, ptr %52

@@ -71,7 +71,6 @@ entry:
   %49 = add i32 %11, 64
   %50 = getelementptr i32, ptr %0, i32 %49
   %51 = load i32, ptr %50
-  call void @ilgpu.barrier.group()
   %52 = icmp sge i64 %p3, -2147483648
   %53 = icmp sle i64 %p3, 2147483647
   %54 = and i1 %52, %53

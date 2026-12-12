@@ -30,7 +30,6 @@ entry:
   %14 = add i32 %5, 32
   %15 = getelementptr i32, ptr %0, i32 %14
   %16 = load i32, ptr %15
-  call void @ilgpu.barrier.group()
   %17 = getelementptr i32, ptr %p1, i32 %p0
   %18 = add i32 %16, %3
   store i32 %18, ptr %17
