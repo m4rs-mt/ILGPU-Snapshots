@@ -6,10 +6,11 @@
 
 define void @WarpReduceAddKernel(i32 %p0, %struct.1 %p1) {
 entry:
-  %0 = extractvalue %struct.1 %p1, 0 [Span: 2]
-  %1 = extractvalue %struct.0 %0, 0
-  %2 = getelementptr i32, ptr %1, i32 %p0
-  store i32 32, ptr %2
+  %0 = call i32 @ilgpu.warp.reduce.Reduce.Add(i32 1)
+  %1 = extractvalue %struct.1 %p1, 0 [Span: 2]
+  %2 = extractvalue %struct.0 %1, 0
+  %3 = getelementptr i32, ptr %2, i32 %p0
+  store i32 %0, ptr %3
   ret void
 
 }

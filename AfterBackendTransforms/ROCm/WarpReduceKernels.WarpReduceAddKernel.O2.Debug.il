@@ -5,25 +5,26 @@
 
 define void @WarpReduceAddKernel(i32 %p0, %struct.0 %p1) {
 entry:
-  %0 = extractvalue %struct.0 %p1, 2
-  %1 = icmp sge i64 %0, -2147483648
-  %2 = icmp sle i64 %0, 2147483647
-  %3 = and i1 %1, %2
-  %4 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  call void @ilgpu.debug.assert(i1 %3, ptr %4)
-  %5 = icmp sge i32 %p0, 0
-  %6 = trunc i64 %0 to i32
-  %7 = icmp slt i32 %p0, %6
-  %8 = and i1 %5, %7
-  %9 = icmp eq i32 %p0, 0
-  %10 = icmp eq i32 %6, 0
-  %11 = and i1 %9, %10
-  %12 = or i1 %8, %11
-  %13 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  call void @ilgpu.debug.assert(i1 %12, ptr %13)
-  %14 = extractvalue %struct.0 %p1, 0
-  %15 = getelementptr i32, ptr %14, i32 %p0
-  store i32 32, ptr %15
+  %0 = call i32 @ilgpu.warp.reduce.Reduce.Add(i32 1)
+  %1 = extractvalue %struct.0 %p1, 2
+  %2 = icmp sge i64 %1, -2147483648
+  %3 = icmp sle i64 %1, 2147483647
+  %4 = and i1 %2, %3
+  %5 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  call void @ilgpu.debug.assert(i1 %4, ptr %5)
+  %6 = icmp sge i32 %p0, 0
+  %7 = trunc i64 %1 to i32
+  %8 = icmp slt i32 %p0, %7
+  %9 = and i1 %6, %8
+  %10 = icmp eq i32 %p0, 0
+  %11 = icmp eq i32 %7, 0
+  %12 = and i1 %10, %11
+  %13 = or i1 %9, %12
+  %14 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  call void @ilgpu.debug.assert(i1 %13, ptr %14)
+  %15 = extractvalue %struct.0 %p1, 0
+  %16 = getelementptr i32, ptr %15, i32 %p0
+  store i32 %0, ptr %16
   ret void
 
 }
