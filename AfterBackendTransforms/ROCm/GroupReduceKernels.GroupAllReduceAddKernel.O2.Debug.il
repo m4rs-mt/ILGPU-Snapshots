@@ -29,35 +29,33 @@ entry:
   %14 = add i32 %12, %13
   %15 = call i32 @ilgpu.shuffle.bfly(i32 %14, i32 1)
   %16 = icmp eq i32 %3, 0
-  %17 = add i32 %1, 32
-  %18 = select i1 %16, i32 %17, i32 64
-  %19 = getelementptr i32, ptr %0, i32 %18
-  %20 = add i32 %14, %15
-  store i32 %20, ptr %19
+  %17 = select i1 %16, i32 32, i32 64
+  %18 = getelementptr i32, ptr %0, i32 %17
+  %19 = add i32 %14, %15
+  store i32 %19, ptr %18
   call void @ilgpu.barrier.group()
-  %21 = add i32 %3, 32
-  %22 = getelementptr i32, ptr %0, i32 %21
-  %23 = load i32, ptr %22
+  %20 = getelementptr i32, ptr %0, i32 32
+  %21 = load i32, ptr %20
   call void @ilgpu.barrier.group()
-  %24 = extractvalue %struct.0 %p1, 2
-  %25 = icmp sge i64 %24, -2147483648
-  %26 = icmp sle i64 %24, 2147483647
-  %27 = and i1 %25, %26
-  %28 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  call void @ilgpu.debug.assert(i1 %27, ptr %28)
-  %29 = icmp sge i32 %p0, 0
-  %30 = trunc i64 %24 to i32
-  %31 = icmp slt i32 %p0, %30
-  %32 = and i1 %29, %31
-  %33 = icmp eq i32 %p0, 0
-  %34 = icmp eq i32 %30, 0
-  %35 = and i1 %33, %34
-  %36 = or i1 %32, %35
-  %37 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  call void @ilgpu.debug.assert(i1 %36, ptr %37)
-  %38 = extractvalue %struct.0 %p1, 0
-  %39 = getelementptr i32, ptr %38, i32 %p0
-  store i32 %23, ptr %39
+  %22 = extractvalue %struct.0 %p1, 2
+  %23 = icmp sge i64 %22, -2147483648
+  %24 = icmp sle i64 %22, 2147483647
+  %25 = and i1 %23, %24
+  %26 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  call void @ilgpu.debug.assert(i1 %25, ptr %26)
+  %27 = icmp sge i32 %p0, 0
+  %28 = trunc i64 %22 to i32
+  %29 = icmp slt i32 %p0, %28
+  %30 = and i1 %27, %29
+  %31 = icmp eq i32 %p0, 0
+  %32 = icmp eq i32 %28, 0
+  %33 = and i1 %31, %32
+  %34 = or i1 %30, %33
+  %35 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  call void @ilgpu.debug.assert(i1 %34, ptr %35)
+  %36 = extractvalue %struct.0 %p1, 0
+  %37 = getelementptr i32, ptr %36, i32 %p0
+  store i32 %21, ptr %37
   ret void
 
 }
