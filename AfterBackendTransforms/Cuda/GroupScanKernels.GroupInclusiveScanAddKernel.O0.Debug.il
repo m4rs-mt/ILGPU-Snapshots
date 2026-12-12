@@ -9,7 +9,7 @@
 
 define void @GroupInclusiveScanAddKernel(i32 %p0, %struct.1 %p1) {
 entry:
-  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 32)
+  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 65)
   %1 = call i32 @ilgpu.subgroup.lane()
   %2 = getelementptr i32, ptr %0, i32 %1
   store i32 0, ptr %2
@@ -36,7 +36,6 @@ entry:
   call void @ilgpu.barrier.group()
   %21 = getelementptr i32, ptr %0, i32 %1
   %22 = load i32, ptr %21
-  call void @ilgpu.barrier.group()
   %23 = call i32 @ilgpu.shuffle.up(i32 %22, i32 1)
   %24 = call i32 @ilgpu.subgroup.lane()
   %25 = icmp sge i32 %24, 1
@@ -59,34 +58,43 @@ entry:
   %42 = add i32 %39, %40
   %43 = select i1 %41, i32 %42, i32 %39
   %44 = call i32 @ilgpu.shuffle.up(i32 %43, i32 1)
-  %45 = call i32 @ilgpu.subgroup.lane()
-  %46 = icmp eq i32 %45, 0
-  %47 = select i1 %46, i32 0, i32 %44
-  %48 = call i32 @ilgpu.shuffle.idx(i32 %47, i32 %19)
-  %49 = extractvalue %struct.1 %p1, 2
-  %50 = icmp sge i64 %49, -2147483648
-  %51 = icmp sle i64 %49, 2147483647
-  %52 = and i1 %50, %51
-  %53 = call ptr @ilgpu.string("32_bit_index_out_of_range")
-  call void @ilgpu.debug.assert(i1 %52, ptr %53)
-  %54 = icmp sge i32 %p0, 0
-  %55 = trunc i64 %49 to i32
-  %56 = icmp slt i32 %p0, %55
-  %57 = and i1 %54, %56
-  %58 = icmp eq i32 %p0, 0
-  %59 = icmp eq i32 %55, 0
-  %60 = and i1 %58, %59
-  %61 = or i1 %57, %60
-  %62 = call ptr @ilgpu.string("X_index_out_of_bounds")
-  call void @ilgpu.debug.assert(i1 %61, ptr %62)
-  %63 = extractvalue %struct.1 %p1, 0 [Span: 2]
-  %64 = extractvalue %struct.0 %63, 0
-  %65 = getelementptr i32, ptr %64, i32 %p0
-  %66 = icmp sge i32 %3, 16
-  %67 = add i32 %17, %18
-  %68 = select i1 %66, i32 %67, i32 %17
-  %69 = add i32 %48, %68
-  store i32 %69, ptr %65
+  %45 = icmp eq i32 %19, 0
+  %46 = add i32 %1, 32
+  %47 = select i1 %45, i32 %46, i32 64
+  %48 = getelementptr i32, ptr %0, i32 %47
+  %49 = call i32 @ilgpu.subgroup.lane()
+  %50 = icmp eq i32 %49, 0
+  %51 = select i1 %50, i32 0, i32 %44
+  store i32 %51, ptr %48
+  call void @ilgpu.barrier.group()
+  %52 = add i32 %19, 32
+  %53 = getelementptr i32, ptr %0, i32 %52
+  %54 = load i32, ptr %53
+  call void @ilgpu.barrier.group()
+  %55 = extractvalue %struct.1 %p1, 2
+  %56 = icmp sge i64 %55, -2147483648
+  %57 = icmp sle i64 %55, 2147483647
+  %58 = and i1 %56, %57
+  %59 = call ptr @ilgpu.string("32_bit_index_out_of_range")
+  call void @ilgpu.debug.assert(i1 %58, ptr %59)
+  %60 = icmp sge i32 %p0, 0
+  %61 = trunc i64 %55 to i32
+  %62 = icmp slt i32 %p0, %61
+  %63 = and i1 %60, %62
+  %64 = icmp eq i32 %p0, 0
+  %65 = icmp eq i32 %61, 0
+  %66 = and i1 %64, %65
+  %67 = or i1 %63, %66
+  %68 = call ptr @ilgpu.string("X_index_out_of_bounds")
+  call void @ilgpu.debug.assert(i1 %67, ptr %68)
+  %69 = extractvalue %struct.1 %p1, 0 [Span: 2]
+  %70 = extractvalue %struct.0 %69, 0
+  %71 = getelementptr i32, ptr %70, i32 %p0
+  %72 = icmp sge i32 %3, 16
+  %73 = add i32 %17, %18
+  %74 = select i1 %72, i32 %73, i32 %17
+  %75 = add i32 %54, %74
+  store i32 %75, ptr %71
   ret void
 
 }

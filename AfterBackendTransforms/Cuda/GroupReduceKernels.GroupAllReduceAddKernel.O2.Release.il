@@ -8,7 +8,7 @@
 
 define void @GroupAllReduceAddKernel(i32 %p0, %struct.0 %p1) {
 entry:
-  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 32)
+  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 65)
   %1 = call i32 @ilgpu.subgroup.lane()
   %2 = getelementptr i32, ptr %0, i32 %1
   store i32 0, ptr %2
@@ -19,7 +19,6 @@ entry:
   call void @ilgpu.barrier.group()
   %5 = getelementptr i32, ptr %0, i32 %1
   %6 = load i32, ptr %5
-  call void @ilgpu.barrier.group()
   %7 = call i32 @ilgpu.shuffle.bfly(i32 %6, i32 16)
   %8 = add i32 %6, %7
   %9 = call i32 @ilgpu.shuffle.bfly(i32 %8, i32 8)
@@ -29,10 +28,20 @@ entry:
   %13 = call i32 @ilgpu.shuffle.bfly(i32 %12, i32 2)
   %14 = add i32 %12, %13
   %15 = call i32 @ilgpu.shuffle.bfly(i32 %14, i32 1)
-  %16 = extractvalue %struct.0 %p1, 0
-  %17 = getelementptr i32, ptr %16, i32 %p0
-  %18 = add i32 %14, %15
-  store i32 %18, ptr %17
+  %16 = icmp eq i32 %3, 0
+  %17 = add i32 %1, 32
+  %18 = select i1 %16, i32 %17, i32 64
+  %19 = getelementptr i32, ptr %0, i32 %18
+  %20 = add i32 %14, %15
+  store i32 %20, ptr %19
+  call void @ilgpu.barrier.group()
+  %21 = add i32 %3, 32
+  %22 = getelementptr i32, ptr %0, i32 %21
+  %23 = load i32, ptr %22
+  call void @ilgpu.barrier.group()
+  %24 = extractvalue %struct.0 %p1, 0
+  %25 = getelementptr i32, ptr %24, i32 %p0
+  store i32 %23, ptr %25
   ret void
 
 }

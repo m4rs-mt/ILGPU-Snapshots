@@ -8,7 +8,7 @@
 
 define void @GroupExclusiveScanAddKernel(i32 %p0, %struct.0 %p1) {
 entry:
-  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 8)
+  %0 = call %view.i32 @ilgpu.view.new(ptr @g0, i64 17)
   %1 = call i32 @ilgpu.subgroup.lane()
   %2 = getelementptr i32, ptr %0, i32 %1
   store i32 0, ptr %2
@@ -21,13 +21,21 @@ entry:
   call void @ilgpu.barrier.group()
   %7 = getelementptr i32, ptr %0, i32 %1
   %8 = load i32, ptr %7
-  call void @ilgpu.barrier.group()
   %9 = call i32 @ilgpu.warp.scan.Exclusive.Add(i32 %8)
-  %10 = call i32 @ilgpu.shuffle.idx(i32 %9, i32 %5)
-  %11 = extractvalue %struct.0 %p1, 0
-  %12 = getelementptr i32, ptr %11, i32 %p0
-  %13 = add i32 %10, %3
-  store i32 %13, ptr %12
+  %10 = icmp eq i32 %5, 0
+  %11 = add i32 %1, 8
+  %12 = select i1 %10, i32 %11, i32 16
+  %13 = getelementptr i32, ptr %0, i32 %12
+  store i32 %9, ptr %13
+  call void @ilgpu.barrier.group()
+  %14 = add i32 %5, 8
+  %15 = getelementptr i32, ptr %0, i32 %14
+  %16 = load i32, ptr %15
+  call void @ilgpu.barrier.group()
+  %17 = extractvalue %struct.0 %p1, 0
+  %18 = getelementptr i32, ptr %17, i32 %p0
+  %19 = add i32 %16, %3
+  store i32 %19, ptr %18
   ret void
 
 }
