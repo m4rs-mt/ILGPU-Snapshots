@@ -24,9 +24,8 @@ entry:
   call void @ilgpu.debug.assert(i1 %12, ptr %13)
   %14 = extractvalue %struct.0 %p1, 0
   %15 = getelementptr i64, ptr %14, i32 %p0
-  %16 = call i32 @ilgpu.grid.index()
-  %17 = sext i32 %16 to i64
-  store i64 %17, ptr %15
+  %16 = call i64 @ilgpu.grid.index()
+  store i64 %16, ptr %15
   ret void
 
 }

@@ -20,19 +20,21 @@ bb1:
 
 define i32 @ComputeGlobalIndex() {
 entry:
-  %0 = call i32 @ilgpu.grid.index()
-  %1 = call i32 @ilgpu.group.dim()
-  %2 = mul i32 %0, %1
-  %3 = call i32 @ilgpu.group.index()
-  %4 = add i32 %2, %3
-  %5 = call i32 @ilgpu.grid.dim()
-  %6 = mul i32 %5, %1
-  %7 = icmp slt i32 %4, %6
-  %8 = sub i32 %6, 1
+  %0 = call i64 @ilgpu.grid.index()
+  %1 = trunc i64 %0 to i32
+  %2 = call i32 @ilgpu.group.dim()
+  %3 = mul i32 %1, %2
+  %4 = call i32 @ilgpu.group.index()
+  %5 = add i32 %3, %4
+  %6 = call i64 @ilgpu.grid.dim()
+  %7 = trunc i64 %6 to i32
+  %8 = mul i32 %7, %2
+  %9 = icmp slt i32 %5, %8
+  %10 = sub i32 %8, 1
   br label %bb1
 
 bb1:
-  br i1 %7, label %bb3, label %bb2
+  br i1 %9, label %bb3, label %bb2
 
 bb2:
   br label %bb4
@@ -41,11 +43,11 @@ bb3:
   br label %bb4
 
 bb4:
-  %9 = phi i32 [ %8, %bb2 ], [ %4, %bb3 ]
+  %11 = phi i32 [ %10, %bb2 ], [ %5, %bb3 ]
   br label %bb5
 
 bb5:
-  ret i32 %9
+  ret i32 %11
 
 }
 

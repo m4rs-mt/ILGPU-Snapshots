@@ -19,9 +19,8 @@ entry:
   %12 = call ptr @ilgpu.string("X_index_out_of_bounds")
   call void @ilgpu.debug.assert(i1 %11, ptr %12)
   %13 = getelementptr i64, ptr %p1, i32 %p0
-  %14 = call i32 @ilgpu.grid.dim()
-  %15 = sext i32 %14 to i64
-  store i64 %15, ptr %13
+  %14 = call i64 @ilgpu.grid.dim()
+  store i64 %14, ptr %13
   ret void
 
 }
