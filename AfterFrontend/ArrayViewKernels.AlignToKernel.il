@@ -388,13 +388,14 @@ bb1:
   %12 = call i64 @ilgpu.view.length(%view.i32 %4)
   %13 = call i64 @llvm.smin.i64(i64 %11, i64 %12)
   %14 = call %view.i32 @ilgpu.view.sub(%view.i32 %4, i64 0, i64 %13)
-  %15 = sub i64 %12, %13
-  %16 = call %view.i32 @ilgpu.view.sub(%view.i32 %4, i64 %13, i64 %15)
-  %17 = { %view.i32 %14, %view.i32 %16 }  ; %struct.2
+  %15 = call i64 @ilgpu.view.length(%view.i32 %4)
+  %16 = sub i64 %15, %13
+  %17 = call %view.i32 @ilgpu.view.sub(%view.i32 %4, i64 %13, i64 %16)
+  %18 = { %view.i32 %14, %view.i32 %17 }  ; %struct.2
   br label %bb2
 
 bb2:
-  ret %struct.2 %17
+  ret %struct.2 %18
 
 }
 
