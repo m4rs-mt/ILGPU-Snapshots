@@ -35,50 +35,55 @@ entry:
   %14 = alloca %struct.0, i32 1
   %15 = call i32 @get_X(ptr<i32> addrspace(local) %10)
   %16 = call i32 @get_X(ptr<i32> addrspace(local) %10)
-  %17 = call i32 @get_X(ptr<i32> addrspace(local) %11)
-  %18 = call i64 @get_Extent(ptr<%struct.0> addrspace(local) %0)
-  store i64 %18, ptr %12
-  %19 = call i64 @get_X(ptr<i64> addrspace(local) %12)
-  %20 = call i32 @get_X(ptr<i32> addrspace(local) %10)
-  %21 = call i32 @get_X(ptr<i32> addrspace(local) %11)
-  %22 = load i32, ptr %10
-  %23 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %0, i32 %22)
-  %24 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
-  store i8 %24, ptr %13
-  %25 = load i32, ptr %11
-  %26 = addrspacecast ptr %13 to ptr<i8>
-  %27 = call i32 @ComputeBufferLength(ptr<i8> %26, i32 %25)
-  %28 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %0)
+  %17 = call i64 @get_Extent(ptr<%struct.0> addrspace(local) %0)
+  store i64 %17, ptr %12
+  %18 = call i64 @get_X(ptr<i64> addrspace(local) %12)
+  %19 = call i32 @get_X(ptr<i32> addrspace(local) %11)
+  %20 = call i32 @get_X(ptr<i32> addrspace(local) %11)
+  %21 = call i64 @get_Extent(ptr<%struct.0> addrspace(local) %0)
+  store i64 %21, ptr %12
+  %22 = call i64 @get_X(ptr<i64> addrspace(local) %12)
+  %23 = call i32 @get_X(ptr<i32> addrspace(local) %10)
+  %24 = call i32 @get_X(ptr<i32> addrspace(local) %10)
+  %25 = call i32 @get_X(ptr<i32> addrspace(local) %11)
+  %26 = load i32, ptr %10
+  %27 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %0, i32 %26)
+  %28 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
+  store i8 %28, ptr %13
   %29 = load i32, ptr %11
-  %30 = call i64 @op_Implicit(i32 %29)
-  %31 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
+  %30 = addrspacecast ptr %13 to ptr<i8>
+  %31 = call i32 @ComputeBufferLength(ptr<i8> %30, i32 %29)
+  %32 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %0)
+  %33 = load i32, ptr %11
+  %34 = call i64 @op_Implicit(i32 %33)
+  %35 = call i8 @get_Stride(ptr<%struct.0> addrspace(local) %0)
   store %struct.0 null, ptr %14
-  %32 = call %view.i32 @ilgpu.view.sub(%view.i32 %28, i64 %23, i64 %27)
-  call void @.ctor(ptr<%struct.0> addrspace(local) %14, %view.i32 %32, i64 %30, i8 %31)
-  %33 = load %struct.0, ptr %14
-  store %struct.0 %33, ptr %2
-  %34 = call i64 @get_Length(ptr<%struct.0> addrspace(local) %2)
-  call void @AssertIntIndexRange(i64 %34)
-  %35 = trunc i64 %34 to i32
-  %36 = icmp sge i32 %p0, %35
-  br i1 %36, label %bb2, label %bb1
+  %36 = call %view.i32 @ilgpu.view.sub(%view.i32 %32, i64 %27, i64 %31)
+  call void @.ctor(ptr<%struct.0> addrspace(local) %14, %view.i32 %36, i64 %34, i8 %35)
+  %37 = load %struct.0, ptr %14
+  store %struct.0 %37, ptr %2
+  %38 = call i64 @get_Length(ptr<%struct.0> addrspace(local) %2)
+  call void @AssertIntIndexRange(i64 %38)
+  %39 = trunc i64 %38 to i32
+  %40 = icmp sge i32 %p0, %39
+  br i1 %40, label %bb2, label %bb1
 
 bb1:
-  %37 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
-  %38 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
-  %39 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %2)
-  %40 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %2, i32 %p0)
-  %41 = getelementptr i32, ptr %39, i32 %40
-  %42 = load i32, ptr %41
-  %43 = getelementptr i32, ptr %37, i32 %38
-  store i32 %42, ptr %43
+  %41 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
+  %42 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
+  %43 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %2)
+  %44 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %2, i32 %p0)
+  %45 = getelementptr i32, ptr %43, i32 %44
+  %46 = load i32, ptr %45
+  %47 = getelementptr i32, ptr %41, i32 %42
+  store i32 %46, ptr %47
   br label %bb3
 
 bb2:
-  %44 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
-  %45 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
-  %46 = getelementptr i32, ptr %44, i32 %45
-  store i32 -1, ptr %46
+  %48 = call %view.i32 @get_BaseView(ptr<%struct.0> addrspace(local) %1)
+  %49 = call i32 @ComputeLinearIndex(ptr<%struct.0> addrspace(local) %1, i32 %p0)
+  %50 = getelementptr i32, ptr %48, i32 %49
+  store i32 -1, ptr %50
   br label %bb3
 
 bb3:
