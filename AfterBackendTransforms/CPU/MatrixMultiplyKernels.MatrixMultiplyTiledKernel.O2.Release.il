@@ -3,41 +3,41 @@
 
 %struct.0 = type { i64, i32 }
 %view.float = view float
-%struct.1 = type { %view.float, i64, i64, i32 }
-%struct.2 = type { i64, i64 }
+%struct.1 = type { i64, i64 }
+%struct.2 = type { %view.float, i64, i64, i32 }
 
 @g0 = internal global float zeroinitializer ; shared
 @g1 = internal global float zeroinitializer ; shared
 
-define void @MatrixMultiplyTiledKernel(%struct.0 %p0, %struct.1 %p1, %struct.1 %p2, %struct.1 %p3, i32 %p4) {
+define void @MatrixMultiplyTiledKernel(%struct.0 %p0, %struct.2 %p1, %struct.2 %p2, %struct.2 %p3, i32 %p4) {
 entry:
-  %0 = extractvalue %struct.1 %p1, 1 [Span: 2]
-  %1 = extractvalue %struct.2 %0, 1
+  %0 = extractvalue %struct.2 %p1, 1 [Span: 2]
+  %1 = extractvalue %struct.1 %0, 1
   %2 = trunc i64 %1 to i32
   %3 = extractvalue %struct.0 %p0, 0
   %4 = sext i32 %p4 to i64
   %5 = extractvalue %struct.0 %p0, 1
   %6 = sdiv i32 %5, 2
-  %7 = extractvalue %struct.1 %p3, 1 [Span: 2]
-  %8 = extractvalue %struct.2 %7, 0
+  %7 = extractvalue %struct.2 %p3, 1 [Span: 2]
+  %8 = extractvalue %struct.1 %7, 0
   %9 = trunc i64 %8 to i32
   %10 = extractvalue %struct.0 %p0, 0
   %11 = sext i32 %p4 to i64
   %12 = extractvalue %struct.0 %p0, 1
   %13 = srem i32 %12, 2
-  %14 = extractvalue %struct.1 %p3, 1 [Span: 2]
-  %15 = extractvalue %struct.2 %14, 1
+  %14 = extractvalue %struct.2 %p3, 1 [Span: 2]
+  %15 = extractvalue %struct.1 %14, 1
   %16 = trunc i64 %15 to i32
-  %17 = extractvalue %struct.1 %p3, 0
-  %18 = extractvalue %struct.1 %p3, 3
-  %19 = extractvalue %struct.1 %p1, 0
-  %20 = extractvalue %struct.1 %p1, 3
+  %17 = extractvalue %struct.2 %p3, 0
+  %18 = extractvalue %struct.2 %p3, 3
+  %19 = extractvalue %struct.2 %p1, 0
+  %20 = extractvalue %struct.2 %p1, 3
   %21 = call %view.float @ilgpu.view.new(ptr @g0, i64 4)
   %22 = shl i32 %13, 1
   %23 = add i32 %6, %22
   %24 = getelementptr float, ptr %21, i32 %23
-  %25 = extractvalue %struct.1 %p2, 0
-  %26 = extractvalue %struct.1 %p2, 3
+  %25 = extractvalue %struct.2 %p2, 0
+  %26 = extractvalue %struct.2 %p2, 3
   %27 = call %view.float @ilgpu.view.new(ptr @g1, i64 4)
   %28 = shl i32 %13, 1
   %29 = add i32 %6, %28
